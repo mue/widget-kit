@@ -2,6 +2,14 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.3.0
+
+- `/view` draws a custom widget. `WidgetView` takes the `view` that `evaluateRecipe` gives and draws it in the colours around it, on a card or straight on a photo.
+- `WidgetIcon` in `/view` draws any icon a recipe can name.
+- `theme.css` lets Tailwind find the classes it uses.
+
+`/view` needs `lucide-react`, which is optional for everything else.
+
 ## 0.2.0
 
 Renamed from `@mue/widgets` to `@mue/widget-kit`. Nothing else changed.

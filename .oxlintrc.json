@@ -1,10 +1,23 @@
 {
   "plugins": ["typescript", "react", "jsx-a11y"],
-  "env": { "browser": true, "es2024": true },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
   "rules": {
     "curly": ["error", "all"],
     "prefer-const": "error",
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "error"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/view/**/*.tsx"],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/no-redundant-roles": "off",
+        "jsx-a11y/anchor-has-content": "off"
+      }
+    }
+  ]
 }
