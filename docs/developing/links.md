@@ -4,7 +4,7 @@ description: A whole setup in a short link, with nothing stored.
 ---
 
 ```ts
-import { encodeSetup, readShare, ShareError, shareUrl } from '@mue/widgets/link';
+import { encodeSetup, readShare, ShareError, shareUrl } from '@mue/widget-kit/link';
 
 const link = shareUrl(encodeSetup(setup));
 

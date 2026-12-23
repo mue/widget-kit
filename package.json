@@ -1,9 +1,9 @@
 {
-  "name": "@mue/widgets",
-  "version": "0.1.0",
+  "name": "@mue/widget-kit",
+  "version": "0.2.0",
   "description": "Setups, share links and custom widgets, shared by every Mue product",
   "license": "BSD-3-Clause",
-  "repository": "github:mue/widgets",
+  "repository": "github:mue/widget-kit",
   "homepage": "https://muetab.com/docs",
   "type": "module",
   "sideEffects": false,

@@ -16,7 +16,7 @@ Editors such as VS Code can suggest names and underline mistakes. Add this as th
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/mue/widgets/main/schema/widget.json",
+  "$schema": "https://raw.githubusercontent.com/mue/widget-kit/main/schema/widget.json",
   "name": "Hello",
   "description": "Says hello.",
   "type": "widget",
@@ -41,4 +41,4 @@ Editors such as VS Code can suggest names and underline mistakes. Add this as th
 
 ## For people who use a terminal
 
-Clone [the project](https://github.com/mue/widgets), put your file in `examples/custom` and run `bun run live`. It asks the real sites and prints what each widget shows.
+Clone [the project](https://github.com/mue/widget-kit), put your file in `examples/custom` and run `bun run live`. It asks the real sites and prints what each widget shows.

@@ -4,7 +4,7 @@ description: Check, fetch and draw a custom widget.
 ---
 
 ```ts
-import { buildRequests, checkRecipe, evaluateRecipe, loadData } from '@mue/widgets/recipe';
+import { buildRequests, checkRecipe, evaluateRecipe, loadData } from '@mue/widget-kit/recipe';
 
 const { recipe, problems } = checkRecipe(untrusted);
 

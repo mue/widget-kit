@@ -1,4 +1,4 @@
-# Mue Widgets
+# Mue Widget Kit
 
 The formats behind Mue's setups, share links and custom widgets, used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and [marketplace](https://github.com/mue/marketplace).
 
@@ -7,20 +7,20 @@ The formats behind Mue's setups, share links and custom widgets, used by the [ex
 ## Using the package
 
 ```bash
-bun add github:mue/widgets#v0.1.0
+bun add github:mue/widget-kit#v0.2.0
 ```
 
-| Entry                      | What it does                                                                |
-| -------------------------- | --------------------------------------------------------------------------- |
-| `@mue/widgets/setup`       | [Writes and reads setups](docs/developing/setups.md), without personal data |
-| `@mue/widgets/link`        | [Turns a setup into a short link](docs/developing/links.md) and back        |
-| `@mue/widgets/recipe`      | [Checks, fetches and works out custom widgets](docs/developing/recipes.md)  |
-| `@mue/widgets/item`        | Checks a marketplace widget with `checkWidgetItem`                          |
-| `@mue/widgets/schema`      | JSON Schema for both, also as files in `@mue/widgets/schema/`               |
-| `@mue/widgets/sketch`      | [Turns a setup into boxes](docs/developing/sketches.md)                     |
-| `@mue/widgets/sketch-view` | Draws those boxes with React                                                |
+| Entry                         | What it does                                                                |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| `@mue/widget-kit/setup`       | [Writes and reads setups](docs/developing/setups.md), without personal data |
+| `@mue/widget-kit/link`        | [Turns a setup into a short link](docs/developing/links.md) and back        |
+| `@mue/widget-kit/recipe`      | [Checks, fetches and works out custom widgets](docs/developing/recipes.md)  |
+| `@mue/widget-kit/item`        | Checks a marketplace widget with `checkWidgetItem`                          |
+| `@mue/widget-kit/schema`      | JSON Schema for both, also as files in `@mue/widget-kit/schema/`            |
+| `@mue/widget-kit/sketch`      | [Turns a setup into boxes](docs/developing/sketches.md)                     |
+| `@mue/widget-kit/sketch-view` | Draws those boxes with React                                                |
 
-The package ships its source. In Next.js, add `transpilePackages: ['@mue/widgets']`. Only `sketch-view` needs React. Nothing touches the page, the network or Node when it is imported.
+The package ships its source. In Next.js, add `transpilePackages: ['@mue/widget-kit']`. Only `sketch-view` needs React. Nothing touches the page, the network or Node when it is imported.
 
 ## Developing
 

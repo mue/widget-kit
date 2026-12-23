@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.2.0
+
+Renamed from `@mue/widgets` to `@mue/widget-kit`. Nothing else changed.
+
 ## 0.1.0
 
 First release.

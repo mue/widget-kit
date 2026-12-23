@@ -30,7 +30,7 @@ A place is a column (`left`, `center`, `right`) or a corner or edge with two dis
 The package doesn't know the extension's settings. Pass them in.
 
 ```ts
-import type { Definitions } from '@mue/widgets/setup';
+import type { Definitions } from '@mue/widget-kit/setup';
 
 const definitions: Definitions = {
   look: { theme: 'auto', background: { blur: 0 } },
@@ -50,12 +50,12 @@ const definitions: Definitions = {
 - The class of a parent covers what is inside it.
 - `choices` limits a setting to known values. `lists` gives an example entry for a list. Only the parts in the example are ever written or read, so usage counts and the like stay out.
 - `enabled` is left out. Being in the setup means a widget is shown.
-- A definition can be a function of the settings. Custom widgets use this with `recipeDefinition(recipe)` from `@mue/widgets/recipe`.
+- A definition can be a function of the settings. Custom widgets use this with `recipeDefinition(recipe)` from `@mue/widget-kit/recipe`.
 
 ## Write and read
 
 ```ts
-import { createSetup, findContent, readSetup } from '@mue/widgets/setup';
+import { createSetup, findContent, readSetup } from '@mue/widget-kit/setup';
 
 const found = findContent(state, definitions);
 const setup = createSetup(state, definitions, { content: [found[0].id] });

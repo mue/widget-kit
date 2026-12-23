@@ -1,4 +1,4 @@
-# Mue Widgets
+# Mue Widget Kit
 
 The setup, share link and recipe formats, installed from a git tag by the Mue extension, website and marketplace. `bun run check` is the check to run before calling work done.
 

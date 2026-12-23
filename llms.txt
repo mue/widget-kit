@@ -1,4 +1,4 @@
-# Mue Widgets
+# Mue Widget Kit
 
 > Setups, share links and custom widgets, shared by the Mue extension, website and marketplace.
 

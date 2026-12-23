@@ -6,7 +6,7 @@ import { wordsIn } from '../test/fixtures/words';
 
 const FOLDER = new URL('../examples/custom/', import.meta.url);
 const ORIGIN = 'chrome-extension://bngmbednanpcfochchhgbkookpiaiaid';
-const HEADERS = { Origin: ORIGIN, 'User-Agent': 'mue-widgets-check/1.0' };
+const HEADERS = { Origin: ORIGIN, 'User-Agent': 'mue-widget-kit-check/1.0' };
 
 async function send(url: string, init: RequestInit) {
   const response = await fetch(url, { ...init, headers: HEADERS });

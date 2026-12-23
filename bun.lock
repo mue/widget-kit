@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@mue/widgets",
+      "name": "@mue/widget-kit",
       "dependencies": {
         "fflate": "^0.8.4",
       },

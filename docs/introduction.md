@@ -14,7 +14,7 @@ There is no code in it, so you don't need to be a programmer, and nobody has to 
 - A picture that changes, such as a dog every hour.
 - Something that only needs the time, such as how much of the year has gone.
 
-There are 15 finished ones in the [examples folder](https://github.com/mue/widgets/tree/main/examples/custom). Copying one is the quickest way to start.
+There are 15 finished ones in the [examples folder](https://github.com/mue/widget-kit/tree/main/examples/custom). Copying one is the quickest way to start.
 
 ## What a recipe holds
 
@@ -31,7 +31,7 @@ Only `v` and `view` are needed.
 
 ## Ready-made widgets
 
-You can also share widgets Mue already has, set up for something. A family clock with three cities is one. Those have `items` in place of a recipe. There are five in the [examples folder](https://github.com/mue/widgets/tree/main/examples/ready).
+You can also share widgets Mue already has, set up for something. A family clock with three cities is one. Those have `items` in place of a recipe. There are five in the [examples folder](https://github.com/mue/widget-kit/tree/main/examples/ready).
 
 ## Next
 
