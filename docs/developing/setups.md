@@ -66,3 +66,7 @@ const { setup: clean, dropped } = readSetup(untrusted, definitions);
 Only values that differ from the defaults are written. That means changing a default later changes how old setups look, so avoid it.
 
 `readSetup` never throws. What it leaves out is in `dropped`, with a path and a reason. Without definitions it checks the shape and leaves the settings as they are, which is enough for a website.
+
+## A page or a widget
+
+`kindOf(setup)` says how to use one. `page` replaces the look and layout. `widgets` has no look and no places, because someone shared a widget on its own, so add those to the page that is there. `nothing` has neither.

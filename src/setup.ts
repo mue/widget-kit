@@ -8,6 +8,7 @@ export {
   type Sharing,
   type WidgetDefinition,
 } from './setup/definitions';
+export { kindOf, type SetupKind } from './setup/kind';
 export { SETUP_LIMITS } from './setup/limits';
 export { readItems, readSetup, type ReadItems, type ReadSetup } from './setup/read';
 export {
