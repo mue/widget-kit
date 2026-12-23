@@ -1,0 +1,124 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "holidays": {
+      "england-and-wales": {
+        "division": "england-and-wales",
+        "events": [
+          {
+            "title": "Christmas Day",
+            "date": "2026-12-25",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "Boxing Day",
+            "date": "2026-12-28",
+            "notes": "Substitute day",
+            "bunting": true
+          },
+          {
+            "title": "New Year’s Day",
+            "date": "2027-01-01",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "Good Friday",
+            "date": "2027-03-26",
+            "notes": "",
+            "bunting": false
+          },
+          {
+            "title": "Easter Monday",
+            "date": "2027-03-29",
+            "notes": "",
+            "bunting": true
+          }
+        ]
+      },
+      "scotland": {
+        "division": "scotland",
+        "events": [
+          {
+            "title": "St Andrew’s Day",
+            "date": "2026-11-30",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "Christmas Day",
+            "date": "2026-12-25",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "Boxing Day",
+            "date": "2026-12-28",
+            "notes": "Substitute day",
+            "bunting": true
+          },
+          {
+            "title": "New Year’s Day",
+            "date": "2027-01-01",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "2nd January",
+            "date": "2027-01-04",
+            "notes": "Substitute day",
+            "bunting": true
+          },
+          {
+            "title": "Good Friday",
+            "date": "2027-03-26",
+            "notes": "",
+            "bunting": false
+          }
+        ]
+      },
+      "northern-ireland": {
+        "division": "northern-ireland",
+        "events": [
+          {
+            "title": "Christmas Day",
+            "date": "2026-12-25",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "Boxing Day",
+            "date": "2026-12-28",
+            "notes": "Substitute day",
+            "bunting": true
+          },
+          {
+            "title": "New Year’s Day",
+            "date": "2027-01-01",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "St Patrick’s Day",
+            "date": "2027-03-17",
+            "notes": "",
+            "bunting": true
+          },
+          {
+            "title": "Good Friday",
+            "date": "2027-03-26",
+            "notes": "",
+            "bunting": false
+          },
+          {
+            "title": "Easter Monday",
+            "date": "2027-03-29",
+            "notes": "",
+            "bunting": true
+          }
+        ]
+      }
+    }
+  }
+}

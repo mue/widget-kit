@@ -1,0 +1,68 @@
+---
+title: Setups
+description: Looks and layout in one small format, without anything personal.
+---
+
+A setup is how a page looks and where its widgets are. Presets, share links and ready-made widgets all use it.
+
+```json
+{
+  "v": 1,
+  "name": "Study corner",
+  "look": { "theme": "dark", "background": { "blur": 5 } },
+  "packs": ["8d3f0a91c2b7"],
+  "controls": { "photo": ["bottom-left", 16, 16] },
+  "widgets": [
+    { "type": "time", "place": "center", "settings": { "zoom": 150 } },
+    {
+      "type": "group",
+      "place": ["right", 24, 0],
+      "items": [{ "type": "todo" }, { "type": "notes" }]
+    }
+  ]
+}
+```
+
+A place is a column (`left`, `center`, `right`) or a corner or edge with two distances measured inwards. `controls` holds the place of things that are not widgets, such as the photo information. Without a place, a widget goes in the `center` column.
+
+## Describe the widgets
+
+The package doesn't know the extension's settings. Pass them in.
+
+```ts
+import type { Definitions } from '@mue/widgets/setup';
+
+const definitions: Definitions = {
+  look: { theme: 'auto', background: { blur: 0 } },
+  controls: { photo: ['bottom-left', 16, 16] },
+  widgets: {
+    countdown: {
+      defaults: { enabled: false, zoom: 100, name: '', date: '', style: 'card' },
+      sharing: { zoom: 'look', name: 'content', date: 'content', style: 'look' },
+      choices: { style: ['card', 'plain'] },
+    },
+  },
+};
+```
+
+- `look` settings are always shared. `content` is shared only when someone ticks it. `private` never leaves the device.
+- A setting without a class counts as private. `checkDefinitions(definitions)` lists them, so a test can fail when someone adds a setting and forgets.
+- The class of a parent covers what is inside it.
+- `choices` limits a setting to known values. `lists` gives an example entry for a list. Only the parts in the example are ever written or read, so usage counts and the like stay out.
+- `enabled` is left out. Being in the setup means a widget is shown.
+- A definition can be a function of the settings. Custom widgets use this with `recipeDefinition(recipe)` from `@mue/widgets/recipe`.
+
+## Write and read
+
+```ts
+import { createSetup, findContent, readSetup } from '@mue/widgets/setup';
+
+const found = findContent(state, definitions);
+const setup = createSetup(state, definitions, { content: [found[0].id] });
+
+const { setup: clean, dropped } = readSetup(untrusted, definitions);
+```
+
+Only values that differ from the defaults are written. That means changing a default later changes how old setups look, so avoid it.
+
+`readSetup` never throws. What it leaves out is in `dropped`, with a path and a reason. Without definitions it checks the shape and leaves the settings as they are, which is enough for a website.

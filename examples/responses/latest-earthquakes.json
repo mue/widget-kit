@@ -1,0 +1,46 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "quakes": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "mag": 4.5,
+            "place": "96 km S of Adak, Alaska",
+            "time": 1798059509083,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026zjdtlb"
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mag": 5.1,
+            "place": "124 km S of Kokopo, Papua New Guinea",
+            "time": 1798056735246,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u85u"
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mag": 5.3,
+            "place": "South Sandwich Islands region",
+            "time": 1798042915041,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83r"
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "mag": 4.9,
+            "place": "71 km SSE of Copiapó, Chile",
+            "time": 1798041424809,
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u83i"
+          }
+        }
+      ]
+    }
+  }
+}

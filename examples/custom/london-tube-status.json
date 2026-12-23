@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "London tube status",
+  "description": "Which tube lines are running well and which have delays.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "train-front",
+  "keywords": ["london", "tube", "travel"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "all",
+        "type": "switch",
+        "label": "Show lines without problems",
+        "default": true
+      }
+    ],
+    "data": {
+      "lines": {
+        "url": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
+        "every": 5
+      }
+    },
+    "view": [
+      {
+        "list": {
+          "row": [
+            {
+              "text": "{item.name}"
+            },
+            {
+              "badge": "{item.lineStatuses.0.statusSeverityDescription}",
+              "tone": "{item.lineStatuses.0.statusSeverity | steps:bad:7:warning:10:good:11:muted}"
+            }
+          ],
+          "align": "spread",
+          "when": "{item.lineStatuses.0.statusSeverity | is:10:18 | if:options.all:true}"
+        },
+        "each": "{data.lines}",
+        "max": 15,
+        "gap": "small",
+        "empty": "Good service on every line.",
+        "when": "{data.lines}"
+      },
+      {
+        "link": "https://tfl.gov.uk/tube-dlr-overground/status/",
+        "text": "Powered by TfL Open Data",
+        "size": "small"
+      }
+    ]
+  }
+}

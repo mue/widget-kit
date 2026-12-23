@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Cat fact",
+  "description": "A new fact about cats every hour.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "cat",
+  "keywords": ["cat", "facts", "fun"],
+  "recipe": {
+    "v": 1,
+    "data": {
+      "cat": {
+        "url": "https://catfact.ninja/fact?max_length=200",
+        "every": 60
+      }
+    },
+    "view": [
+      {
+        "label": "Cat fact"
+      },
+      {
+        "text": "{data.cat.fact}"
+      }
+    ]
+  }
+}

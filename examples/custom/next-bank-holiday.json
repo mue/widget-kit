@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Next bank holiday",
+  "description": "The next bank holidays in the UK, and how long there is to wait.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "calendar",
+  "keywords": ["uk", "holiday", "work"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "region",
+        "type": "choice",
+        "label": "Where",
+        "choices": [
+          {
+            "value": "england-and-wales",
+            "label": "England and Wales"
+          },
+          {
+            "value": "scotland",
+            "label": "Scotland"
+          },
+          {
+            "value": "northern-ireland",
+            "label": "Northern Ireland"
+          }
+        ]
+      }
+    ],
+    "data": {
+      "holidays": {
+        "url": "https://www.gov.uk/bank-holidays.json",
+        "every": 1440
+      }
+    },
+    "view": [
+      {
+        "list": [
+          {
+            "label": "Next bank holiday"
+          },
+          {
+            "text": "{item.title}",
+            "size": "large",
+            "bold": true
+          },
+          {
+            "row": [
+              {
+                "text": "{item.date | date:full}"
+              },
+              {
+                "badge": "{item.date | countdown}",
+                "tone": "good"
+              }
+            ],
+            "align": "spread"
+          }
+        ],
+        "each": "{data.holidays | get:options.region | get:events | upcoming:date}",
+        "max": 1
+      },
+      {
+        "link": "https://www.gov.uk/bank-holidays",
+        "text": "Dates from GOV.UK",
+        "size": "small"
+      }
+    ]
+  }
+}

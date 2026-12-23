@@ -1,0 +1,65 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "day": {
+      "selected": [
+        {
+          "text": "The Guinean military engineered a coup d'état, announcing that it planned to rule the country for two years prior to a new presidential election.",
+          "year": 2008,
+          "pages": [
+            {
+              "title": "Republic_of_Guinea_Armed_Forces",
+              "content_urls": {
+                "desktop": {
+                  "page": "https://en.wikipedia.org/wiki/Republic_of_Guinea_Armed_Forces"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "The Pioneer Helmet, one of only six Anglo-Saxon helmets to be discovered, was first placed on public display.",
+          "year": 1997,
+          "pages": [
+            {
+              "title": "Pioneer_Helmet",
+              "content_urls": {
+                "desktop": {
+                  "page": "https://en.wikipedia.org/wiki/Pioneer_Helmet"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "About 88 percent of eligible voters in Slovenia voted to secede from the Socialist Federal Republic of Yugoslavia.",
+          "year": 1990,
+          "pages": [
+            {
+              "title": "1990_Slovenian_independence_referendum",
+              "content_urls": {
+                "desktop": {
+                  "page": "https://en.wikipedia.org/wiki/1990_Slovenian_independence_referendum"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "An engine fire caused Aeroflot Flight 3519 to crash shortly after takeoff from Krasnoyarsk, USSR, killing all but one of the 111 people on board.",
+          "year": 1984,
+          "pages": [
+            {
+              "title": "Aeroflot_Flight_3519",
+              "content_urls": {
+                "desktop": {
+                  "page": "https://en.wikipedia.org/wiki/Aeroflot_Flight_3519"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Changelog
+
+This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
+
+## 0.1.0
+
+First release.
+
+- Setups: one format for presets, share links and ready-made widgets, without personal data.
+- Share links: a whole setup in a short link.
+- Recipes: custom widgets without code, with 14 blocks, 36 formatters and 6 kinds of option.
+- JSON Schema for recipes and marketplace widgets.
+- Sketches of a setup.
+- 15 custom and 5 ready-made widgets as examples.

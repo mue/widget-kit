@@ -1,0 +1,15 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "air": {
+      "timezone": "Europe/London",
+      "current": {
+        "time": "2026-12-23T21:00",
+        "interval": 3600,
+        "european_aqi": 35,
+        "uv_index": 0.0,
+        "pm2_5": 7.8
+      }
+    }
+  }
+}

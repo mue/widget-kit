@@ -1,0 +1,9 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "dog": {
+      "message": "https://images.dog.ceo/breeds/collie-border/n02106166_3882.jpg",
+      "status": "success"
+    }
+  }
+}

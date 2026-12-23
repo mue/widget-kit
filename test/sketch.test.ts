@@ -1,0 +1,67 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import { sketchSetup } from '../src/sketch';
+import { SetupSketch } from '../src/sketch-view';
+import { typicalSetups } from './fixtures/setups';
+
+const screen = { width: 1000, height: 800 };
+const boxOf = (type: string, setup: Parameters<typeof sketchSetup>[0]) => {
+  return sketchSetup(setup, screen).boxes.find((box) => box.type === type)!;
+};
+
+describe('sketching a setup', () => {
+  test('measures from the corner a widget is pinned to', () => {
+    const setup = {
+      v: 1,
+      widgets: [
+        {
+          type: 'notes',
+          width: 200,
+          height: 100,
+          place: ['bottom-right', 20, 30] as ['bottom-right', number, number],
+        },
+      ],
+    };
+
+    expect(boxOf('notes', setup)).toMatchObject({ x: 780, y: 670, width: 200, height: 100 });
+  });
+
+  test('stacks a column in order, in the middle of the screen', () => {
+    const setup = {
+      v: 1,
+      widgets: [{ type: 'greeting' }, { type: 'time', settings: { zoom: 200 } }],
+    };
+    const [greeting, time] = [boxOf('greeting', setup), boxOf('time', setup)];
+
+    expect(time.y).toBe(greeting.y + greeting.height + 16);
+    expect(time.width).toBe(600);
+    expect(time.x + time.width / 2).toBe(500);
+  });
+
+  test('draws group members inside their group', () => {
+    const { boxes } = sketchSetup(typicalSetups.study!, screen);
+    const [group, ...rest] = boxes.filter(({ type }) => type !== 'time');
+
+    for (const box of rest) {
+      expect(box.x).toBeGreaterThanOrEqual(group!.x);
+      expect(box.y + box.height).toBeLessThanOrEqual(group!.y + group!.height);
+    }
+  });
+
+  test.each(Object.entries(typicalSetups))('keeps %s on the screen', (_name, setup) => {
+    for (const { x, y, width, height } of sketchSetup(setup).boxes) {
+      expect(x >= 0 && y >= 0 && x + width <= 1440 && y + height <= 900).toBe(true);
+    }
+  });
+
+  test('is one labelled picture to a screen reader', () => {
+    const markup = renderToStaticMarkup(
+      createElement(SetupSketch, { setup: typicalSetups.study!, label: 'Study corner' }),
+    );
+
+    expect(markup).toContain('role="img" aria-label="Study corner"');
+    expect(markup).toContain('background:#1f2937');
+    expect(markup.match(/<rect/g)).toHaveLength(5);
+  });
+});

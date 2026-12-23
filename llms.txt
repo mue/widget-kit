@@ -1,0 +1,25 @@
+# Mue Widgets
+
+> Setups, share links and custom widgets, shared by the Mue extension, website and marketplace.
+
+A custom widget is a recipe: JSON with options, addresses to read and blocks to show. It never holds code. Check a recipe before using it, every time.
+
+## Making widgets
+
+- [Making widgets](docs/introduction.md): Build a widget for Mue without writing code.
+- [Your first widget](docs/first-widget.md): Make a widget that shows a cat fact, in five minutes.
+- [Data](docs/data.md): Read information from a website.
+- [Options](docs/options.md): Let people change your widget.
+- [Blocks](docs/blocks.md): The parts a widget is built from.
+- [Formatters](docs/formatters.md): Turn raw data into something people can read.
+- [Limits](docs/limits.md): What a recipe can't do, and why.
+- [Testing a widget](docs/testing.md): Check a widget before you share it.
+- [Examples](examples): 15 custom and 5 ready-made widgets.
+- [Recipe schema](schema/recipe.json) and [marketplace widget schema](schema/widget.json): For editors and checks.
+
+## Using the package
+
+- [Setups](docs/developing/setups.md): Looks and layout in one small format, without anything personal.
+- [Share links](docs/developing/links.md): A whole setup in a short link, with nothing stored.
+- [Showing recipes](docs/developing/recipes.md): Check, fetch and draw a custom widget.
+- [Sketches](docs/developing/sketches.md): A simple drawing of a setup.

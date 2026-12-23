@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "On this day",
+  "description": "Things that happened on today’s date in the past.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "landmark",
+  "keywords": ["history", "facts", "wikipedia"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "amount",
+        "type": "number",
+        "label": "How many",
+        "default": 2,
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "data": {
+      "day": {
+        "url": "https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/{now | part:month}/{now | part:day}",
+        "every": 720
+      }
+    },
+    "view": [
+      {
+        "label": "On {now | date:day}"
+      },
+      {
+        "list": {
+          "stack": [
+            {
+              "link": "{item.pages.0.content_urls.desktop.page}",
+              "text": "{item.year}"
+            },
+            {
+              "text": "{item.text}",
+              "lines": 4
+            }
+          ],
+          "gap": "none"
+        },
+        "each": "{data.day.selected}",
+        "max": "{options.amount}"
+      },
+      {
+        "link": "https://en.wikipedia.org/wiki/Wikipedia:On_this_day/Today",
+        "text": "From Wikipedia, CC BY-SA",
+        "size": "small"
+      }
+    ]
+  }
+}

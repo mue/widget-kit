@@ -1,0 +1,20 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "station": {
+      "name": "iss",
+      "id": 25544,
+      "latitude": 41.497115612932,
+      "longitude": 66.038774882915,
+      "altitude": 421.60095065477,
+      "velocity": 27587.093156135,
+      "visibility": "eclipsed",
+      "footprint": 4515.599427089,
+      "timestamp": 1798062415,
+      "daynum": 2461398.407581,
+      "solar_lat": -23.421583677667,
+      "solar_lon": 213.08339474947,
+      "units": "kilometers"
+    }
+  }
+}

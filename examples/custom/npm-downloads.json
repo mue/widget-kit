@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "npm downloads",
+  "description": "How often a package was downloaded this week, with a chart of the month.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "package",
+  "keywords": ["npm", "code", "developer"],
+  "recipe": {
+    "v": 1,
+    "options": [
+      {
+        "key": "package",
+        "type": "text",
+        "label": "Package",
+        "default": "react",
+        "placeholder": "react"
+      }
+    ],
+    "data": {
+      "week": {
+        "url": "https://api.npmjs.org/downloads/point/last-week/{options.package}",
+        "every": 360
+      },
+      "month": {
+        "url": "https://api.npmjs.org/downloads/range/last-month/{options.package}",
+        "every": 720
+      }
+    },
+    "view": [
+      {
+        "link": "https://www.npmjs.com/package/{options.package}",
+        "text": "{options.package}"
+      },
+      {
+        "value": "{data.week.downloads | compact}"
+      },
+      {
+        "label": "Downloads in the last week"
+      },
+      {
+        "spark": "{data.month.downloads | pick:downloads}",
+        "label": "Downloads each day over the last month"
+      }
+    ]
+  }
+}

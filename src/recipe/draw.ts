@@ -1,0 +1,98 @@
+import { isObject, own } from '../shared/values';
+import { resolveAddress } from './address';
+import { blockIn, type Drawn } from './blocks';
+import type { Block, Tools } from './blocks/define';
+import type { Context } from './context';
+import { isTruthy, toNumber } from './convert';
+import { publicHostOf } from './hosts';
+import { RECIPE_LIMITS } from './limits';
+import { resolveText, resolveValue } from './resolve';
+
+type Surface = { sites: string[]; spendBlock: () => boolean };
+
+const templateIn = (block: Block, name: string) => {
+  const value = own(block, name);
+
+  return typeof value === 'string' ? value : typeof value === 'number' ? String(value) : '';
+};
+
+function isShown(block: Block, context: Context) {
+  const [when, unless] = ['when', 'unless'].map((name) => templateIn(block, name));
+
+  return (
+    (!when || isTruthy(resolveValue(when, context))) &&
+    (!unless || !isTruthy(resolveValue(unless, context)))
+  );
+}
+
+function createTools(
+  block: Block,
+  context: Context,
+  surface: Surface,
+  depth: number,
+): Tools<Drawn> {
+  const read = (name: string) => templateIn(block, name);
+
+  const address = (name: string) => resolveAddress(read(name), context);
+
+  const drawInside = (name: string, inside: Context) => {
+    return drawBlock(own(block, name), inside, surface, depth + 1);
+  };
+
+  return {
+    context,
+    address,
+    text: (name) => resolveText(read(name), context),
+    value: (name) => resolveValue(read(name), context),
+    flag: (name) => own(block, name) === true,
+    number: (name, fallback) => toNumber(resolveValue(read(name), context)) ?? fallback,
+    choice: (name, values, fallback) => {
+      const chosen = resolveText(read(name), context);
+
+      return values.find((value) => value === chosen) ?? fallback;
+    },
+    image: (name) => {
+      const found = address(name);
+
+      return found && surface.sites.includes(publicHostOf(found)!) ? found : undefined;
+    },
+    each: (name, item) => drawInside(name, { ...context, item }),
+    blocks: (name) => {
+      const inside = own(block, name);
+
+      return drawAll(Array.isArray(inside) ? inside : [inside], context, surface, depth + 1);
+    },
+  };
+}
+
+function drawAll(blocks: unknown[], context: Context, surface: Surface, depth: number): Drawn[] {
+  return blocks
+    .slice(0, RECIPE_LIMITS.blocks)
+    .map((block) => drawBlock(block, context, surface, depth))
+    .filter((block) => block !== null);
+}
+
+export function drawBlock(
+  value: unknown,
+  context: Context,
+  surface: Surface,
+  depth = 0,
+): Drawn | null {
+  if (depth > RECIPE_LIMITS.depth || !surface.spendBlock()) {
+    return null;
+  }
+
+  if (Array.isArray(value)) {
+    const blocks = drawAll(value, context, surface, depth + 1);
+
+    return blocks.length ? { type: 'stack', blocks, gap: 'normal', align: 'start' } : null;
+  }
+
+  const definition = isObject(value) ? blockIn(value) : undefined;
+
+  if (!isObject(value) || !definition || !isShown(value, context)) {
+    return null;
+  }
+
+  return definition.draw(createTools(value, context, surface, depth)) as Drawn | null;
+}

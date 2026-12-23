@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/widget.json",
+  "name": "Days until Christmas",
+  "description": "Counts down to Christmas, every year.",
+  "type": "widget",
+  "author": "The Mue Authors",
+  "version": "1.0.0",
+  "icon": "gift",
+  "keywords": ["christmas", "countdown", "december"],
+  "items": [
+    {
+      "type": "countdown",
+      "place": ["top-left", 24, 96],
+      "settings": {
+        "name": "Christmas",
+        "date": "2026-12-25",
+        "yearly": true
+      }
+    }
+  ]
+}

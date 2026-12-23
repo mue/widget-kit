@@ -1,0 +1,44 @@
+import { toList } from '../convert';
+import { RECIPE_LIMITS } from '../limits';
+import { gapField, GAPS, type BlockDefinition, type Gap } from './define';
+import type { DrawnText } from './text';
+
+export interface DrawnList<Drawn> {
+  type: 'list';
+  items: Drawn[];
+  gap: Gap;
+}
+
+export const list: BlockDefinition<DrawnList<unknown> | DrawnText> = {
+  name: 'list',
+  summary: 'Repeats a block for each thing in a list. Inside it, item is the current thing.',
+  example: `{ "list": { "text": "{item.name}" }, "each": "{data.lines}", "max": 5 }`,
+  main: { kind: 'block', required: true, summary: 'The block to repeat.' },
+  fields: {
+    each: { kind: 'template', required: true, summary: 'The list to go through.' },
+    max: {
+      kind: 'number',
+      min: 1,
+      max: RECIPE_LIMITS.listItems,
+      fallback: 10,
+      dynamic: true,
+      summary: 'The most things to show.',
+    },
+    empty: { kind: 'template', summary: 'What to say when the list is empty.' },
+    gap: gapField,
+  },
+  draw: ({ text, value, number, choice, each, context }) => {
+    const items = toList(value('each'), context)
+      .slice(0, Math.min(RECIPE_LIMITS.listItems, Math.max(0, number('max', 10))))
+      .map((item) => each('list', item))
+      .filter((item) => item !== null);
+
+    if (items.length) {
+      return { type: 'list', items, gap: choice('gap', GAPS, 'normal') };
+    }
+
+    const empty = text('empty');
+
+    return empty ? { type: 'text', text: empty, size: 'normal', tone: 'muted', bold: false } : null;
+  },
+};

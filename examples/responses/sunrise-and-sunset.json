@@ -1,0 +1,14 @@
+{
+  "now": "2026-12-23T22:00:00Z",
+  "data": {
+    "sun": {
+      "timezone": "Europe/London",
+      "daily": {
+        "time": [1797984000],
+        "sunrise": [1798013077],
+        "sunset": [1798041281],
+        "daylight_duration": [28194.14]
+      }
+    }
+  }
+}
