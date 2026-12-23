@@ -7,6 +7,7 @@ export type { Surroundings } from './recipe/context';
 export { evaluateRecipe, type DrawnRecipe } from './recipe/evaluate';
 export { FORMATTERS } from './recipe/formatters';
 export type { Formatter } from './recipe/formatters/define';
+export { withoutHeading } from './recipe/heading';
 export { ICON_NAMES, type IconName } from './recipe/icons';
 export { RECIPE_LIMITS } from './recipe/limits';
 export { loadData, LoadError, type LoadErrorCode, type LoadOptions } from './recipe/load';

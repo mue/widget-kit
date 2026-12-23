@@ -5,7 +5,11 @@ description: Check a widget before you share it.
 
 ## Open it in Mue
 
-Open **Library** in Mue and add your file there. Mue checks it first. If something is wrong, it says which part and what it expected.
+1. Open **Library** in Mue, choose **Sideload** and pick your file.
+2. Mue checks it first. If something is wrong, it lists each part and what to write instead.
+3. Choose **Show a preview** to see it with real data, then **Add to my page**.
+
+When you change the file, sideload it again. The widget on your page updates straight away. Mue only asks again if it now contacts another site. Keep the same `name`, because that is how Mue knows it is the same widget.
 
 - `view[1].text` means the `text` of the second block. Counting starts at 0.
 - A warning means that part shows nothing, but the widget still works.

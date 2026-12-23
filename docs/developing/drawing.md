@@ -16,7 +16,7 @@ return (
 );
 ```
 
-The card is yours to draw. When `view` is `null` there is nothing to show, so say why instead.
+The card is yours to draw. If it has a title, pass the view through `withoutHeading(view, title)`, so a widget that starts with its own name doesn’t say it twice. When `view` is `null` there is nothing to show, so say why instead.
 
 ## Set up
 
