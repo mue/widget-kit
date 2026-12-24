@@ -1,6 +1,7 @@
 import { isColour } from '../shared/safe-text';
 import { getPath, isObject, sameValue, setPath, type Values } from '../shared/values';
 import { leavesOf } from './definitions';
+import { cleanStyles } from './styles';
 import type { Drop, Look } from './types';
 
 type Check = (value: unknown) => boolean;
@@ -20,6 +21,8 @@ const matches = (pattern: RegExp): Check => {
 const flag: Check = (value) => typeof value === 'boolean';
 const colour: Check = (value) => typeof value === 'string' && isColour(value);
 
+const plainColour = matches(/^(#[\da-f]{3,8}|rgba?\([\d\s.,%/]+\))?$/i);
+
 const LOOK_FIELDS: Record<string, Check> = {
   theme: oneOf('auto', 'light', 'dark'),
   widgetStyle: oneOf('new', 'legacy'),
@@ -28,6 +31,15 @@ const LOOK_FIELDS: Record<string, Check> = {
   'widgetFont.family': matches(/^[\p{L}\p{N} '_-]{0,60}$/u),
   'widgetFont.weight': matches(/^([1-9]00)?$/),
   'widgetFont.style': matches(/^(normal|italic|oblique)?$/),
+  'surface.background': oneOf('glass', 'solid', 'none'),
+  'surface.colour': plainColour,
+  'surface.opacity': between(0, 100),
+  'surface.blur': between(0, 50),
+  'surface.radius': between(0, 60),
+  'surface.border': between(0, 10),
+  'surface.borderColour': plainColour,
+  'surface.shadow': oneOf('none', 'soft', 'strong'),
+  'surface.padding': between(0, 80),
   'background.enabled': flag,
   'background.type': oneOf('photo_pack', 'colour', 'random_colour', 'random_gradient'),
   'background.colour': colour,
@@ -39,6 +51,22 @@ const LOOK_FIELDS: Record<string, Check> = {
   'background.photoInformation': flag,
 };
 
+function readStyles(look: Values, value: unknown, drop: Drop) {
+  if (value === '') {
+    return;
+  }
+
+  const { styles, dropped } = cleanStyles(value);
+
+  if (dropped.length) {
+    drop('look.styles', 'unsafe');
+  }
+
+  if (styles) {
+    look.styles = styles;
+  }
+}
+
 export function cleanLook(value: unknown, drop: Drop, defaults?: Values): Look | undefined {
   if (!isObject(value)) {
     drop('look', 'wrong-value');
@@ -48,6 +76,11 @@ export function cleanLook(value: unknown, drop: Drop, defaults?: Values): Look |
   const look: Values = {};
 
   for (const leaf of leavesOf(value)) {
+    if (leaf.path === 'styles') {
+      readStyles(look, leaf.value, drop);
+      continue;
+    }
+
     const check = Object.hasOwn(LOOK_FIELDS, leaf.path) ? LOOK_FIELDS[leaf.path] : undefined;
 
     if (!check) {

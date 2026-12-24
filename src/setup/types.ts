@@ -35,12 +35,26 @@ export type BackgroundLook = {
   photoInformation?: boolean;
 };
 
+export type SurfaceLook = {
+  background: string;
+  colour: string;
+  opacity: number;
+  blur: number;
+  radius: number;
+  border: number;
+  borderColour: string;
+  shadow: string;
+  padding: number;
+};
+
 export type Look = {
   theme?: string;
   widgetStyle?: string;
   textShadow?: string;
   animations?: boolean;
   widgetFont?: Partial<Font>;
+  surface?: Partial<SurfaceLook>;
+  styles?: string;
   background?: BackgroundLook;
 };
 

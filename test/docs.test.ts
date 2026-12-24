@@ -8,7 +8,9 @@ import { referencePages } from '../scripts/reference';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, ROOT), 'utf8');
-const pages = globSync('docs/**/*.md', { cwd: ROOT }).toSorted();
+const pages = globSync('docs/**/*.md', { cwd: ROOT })
+  .map((page) => page.replaceAll('\\', '/'))
+  .toSorted();
 
 const plain = (text: string) => {
   return text.replaceAll(/-{3,}/g, '---').replaceAll(/\s+/g, ' ');

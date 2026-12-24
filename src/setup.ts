@@ -12,6 +12,7 @@ export {
 export { kindOf, type SetupKind } from './setup/kind';
 export { SETUP_LIMITS } from './setup/limits';
 export { readItems, readSetup, type ReadItems, type ReadSetup } from './setup/read';
+export { cleanStyles, STYLES_LIMITS, type CleanStyles } from './setup/styles';
 export {
   ANCHORS,
   COLUMNS,
@@ -30,4 +31,5 @@ export {
   type SetupState,
   type SetupWidget,
   type StateWidget,
+  type SurfaceLook,
 } from './setup/types';
