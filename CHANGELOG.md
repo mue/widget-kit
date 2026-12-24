@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.9.0
+
+- A setup’s look can have an `accent`, such as `#5a4fcf`, and a `widgetColour`, the text colour of widgets without their own.
+
 ## 0.8.0
 
 - Recipes can remember things. `saved` says what, the `input`, `check` and `button` blocks change it, and `{saved.name}` shows it. It is never shared or sent to a site. `readSaved` and `saveValue` in `/recipe` read and change it, `evaluateRecipe` takes it as `saved`, and `WidgetView` calls `onSave`. Without `onSave` the controls can't be used.

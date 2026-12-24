@@ -29,6 +29,7 @@ A place is a column (`left`, `center`, `right`) or a corner or edge with two dis
 
 `look` holds the theme, the font, the background of the page and these:
 
+- `accent` is the colour of switches, buttons and ticks, such as `#5a4fcf`. `widgetColour` is the text colour of widgets without their own.
 - `surface` is the background behind every widget: `background` (`glass`, `solid` or `none`), `colour`, `opacity`, `blur`, `radius`, `border`, `borderColour`, `shadow` and `padding`.
 - `background.texture` is `dots`, `grid`, `lines`, `grain` or `vignette`, with `textureAmount` from 0 to 100. `background.moving` makes a gradient drift.
 - `styles` is CSS for the widgets.

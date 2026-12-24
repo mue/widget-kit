@@ -52,10 +52,12 @@ export type SurfaceLook = {
 
 export type Look = {
   theme?: string;
+  accent?: string;
   widgetStyle?: string;
   textShadow?: string;
   animations?: boolean;
   widgetFont?: Partial<Font>;
+  widgetColour?: string;
   surface?: Partial<SurfaceLook>;
   styles?: string;
   background?: BackgroundLook;

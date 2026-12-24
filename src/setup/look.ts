@@ -25,12 +25,14 @@ const plainColour = matches(/^(#[\da-f]{3,8}|rgba?\([\d\s.,%/]+\))?$/i);
 
 const LOOK_FIELDS: Record<string, Check> = {
   theme: oneOf('auto', 'light', 'dark'),
+  accent: matches(/^(#[\da-f]{6})?$/i),
   widgetStyle: oneOf('new', 'legacy'),
   textShadow: oneOf('new', 'old', 'none'),
   animations: flag,
   'widgetFont.family': matches(/^[\p{L}\p{N} '_-]{0,60}$/u),
   'widgetFont.weight': matches(/^([1-9]00)?$/),
   'widgetFont.style': matches(/^(normal|italic|oblique)?$/),
+  widgetColour: plainColour,
   'surface.background': oneOf('glass', 'solid', 'none'),
   'surface.colour': plainColour,
   'surface.opacity': between(0, 100),

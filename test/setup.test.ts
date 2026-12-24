@@ -228,6 +228,16 @@ describe('reading a setup', () => {
     });
   });
 
+  test('keeps colours, and only plain ones', () => {
+    const look = { accent: '#5a4fcf', widgetColour: 'rgb(20, 20, 20)' };
+
+    expect(readSetup({ v: 1, look }).setup.look).toEqual(look);
+
+    const unsafe = { accent: 'rgb(1 2 3)', widgetColour: 'url(https://x.test)' };
+
+    expect(readSetup({ v: 1, look: unsafe }).dropped).toHaveLength(2);
+  });
+
   test('refuses recipes and says so', () => {
     const value = { v: 1, widgets: [{ type: 'custom', settings: { recipe: { view: [] } } }] };
 
