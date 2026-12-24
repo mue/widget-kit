@@ -55,6 +55,19 @@ describe('sketching a setup', () => {
     }
   });
 
+  test('leaves room for the author in a quote until the author is a widget', () => {
+    const quote = { type: 'quote' };
+    const alone = boxOf('quote', { v: 1, widgets: [quote] });
+    const silent = { v: 1, widgets: [{ ...quote, settings: { authorDetails: false } }] };
+    const both = { v: 1, widgets: [quote, { type: 'quoteInfo' }] };
+
+    expect(alone.height).toBe(76);
+    expect(boxOf('quote', silent).height).toBe(40);
+    expect(boxOf('quote', both).height).toBe(40);
+    expect(boxOf('quoteInfo', both)).toMatchObject({ kind: 'card', height: 58 });
+    expect(boxOf('quoteInfo', both).y).toBe(boxOf('quote', both).y + 56);
+  });
+
   test('is one labelled picture to a screen reader', () => {
     const markup = renderToStaticMarkup(
       createElement(SetupSketch, { setup: typicalSetups.study!, label: 'Study corner' }),

@@ -1,4 +1,4 @@
-import type { Anchor, Column, Place, Setup, SetupWidget } from '../setup/types';
+import type { Anchor, Column, GroupMember, Place, Setup, SetupWidget } from '../setup/types';
 import { sizeOf, type SketchKind } from './sizes';
 
 export type Screen = { width: number; height: number };
@@ -125,10 +125,31 @@ const rounded = (box: SketchBox): SketchBox => {
   };
 };
 
+const withoutAuthor = <T extends GroupMember>(widget: T): T => {
+  return widget.type === 'quote'
+    ? { ...widget, settings: { ...widget.settings, authorDetails: false } }
+    : widget;
+};
+
+function withSeparateAuthors(widgets: SetupWidget[]) {
+  const separate = widgets.some(({ type, items = [] }) => {
+    return type === 'quoteInfo' || items.some((item) => item.type === 'quoteInfo');
+  });
+
+  return separate
+    ? widgets.map((widget) => {
+        const items = widget.items?.map(withoutAuthor);
+
+        return { ...withoutAuthor(widget), ...(items && { items }) };
+      })
+    : widgets;
+}
+
 export const DEFAULT_SCREEN: Screen = { width: 1440, height: 900 };
 
 export function sketchSetup(setup: Setup, screen: Screen = DEFAULT_SCREEN): Sketch {
-  const { widgets = [], look } = setup;
+  const { look } = setup;
+  const widgets = withSeparateAuthors(setup.widgets ?? []);
   const { type, colour } = look?.background ?? {};
 
   const boxes = [

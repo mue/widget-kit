@@ -15,6 +15,7 @@ const SIZES: Record<string, Size> = {
   date: { width: 220, height: 30, kind: 'text' },
   message: { width: 320, height: 36, kind: 'text' },
   quote: { width: 460, height: 76, kind: 'text' },
+  quoteInfo: { width: 190, height: 58, kind: 'card' },
   quicklinks: { width: 300, height: 52, kind: 'field' },
   weather: { width: 200, height: 110, kind: 'card' },
   notes: { width: 280, height: 180, kind: 'card' },
@@ -39,6 +40,7 @@ const VARIANTS: Record<string, (settings: Record<string, unknown>) => Partial<Si
     return type === 'world' ? { width: 260, height: 150, kind: 'card' } : {};
   },
   countdown: ({ style }) => (style === 'plain' ? { kind: 'text', height: 60 } : {}),
+  quote: ({ authorDetails }) => (authorDetails === false ? { height: 40 } : {}),
   quicklinks: ({ show }) => (show === 'button' ? BUTTON : {}),
 };
 

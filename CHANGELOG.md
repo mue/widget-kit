@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.7.0
+
+- Sketches know the `quoteInfo` widget, the author of a quote. The setups page explains how old and new setups say where the author goes. Links and setups made before still mean the same.
+
 ## 0.6.0
 
 - `publicSiteOf` in `/setup` gives the site of a web address, or nothing when it is local or private.

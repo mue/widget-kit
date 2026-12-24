@@ -71,6 +71,25 @@ Only values that differ from the defaults are written. That means changing a def
 
 `kindOf(setup)` says how to use one. `page` replaces the look and layout. `widgets` has no look and no places, because someone shared a widget on its own, so add those to the page that is there. `nothing` has neither.
 
+## A quote and its author
+
+The author of a quote used to be part of the `quote` widget. Mue now has a widget for it, `quoteInfo`.
+
+```json
+{
+  "v": 1,
+  "widgets": [
+    { "type": "quote", "place": ["bottom", 0, 120] },
+    { "type": "quoteInfo", "place": ["bottom", 0, 40], "settings": { "zoom": 150 } }
+  ]
+}
+```
+
+- `quote` in the settings of `quoteInfo` says which quote it follows. It counts the quotes from the top of the setup, starting at 0, and 0 is left out.
+- A quote that no `quoteInfo` follows shows its author underneath, as it always did. `"authorDetails": false` in its settings means there is no author.
+
+So old setups keep their author, and a new setup still makes sense to something that doesn't know `quoteInfo`.
+
 ## Addresses
 
 The package doesn't know which settings hold an address. Check each one from a link with `publicSiteOf(address)` before showing or opening it. It gives the site, or nothing for local, private and special addresses such as `http://127.0.0.1` or `chrome://settings`.
