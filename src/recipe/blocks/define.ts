@@ -1,5 +1,7 @@
 import type { Context } from '../context';
 import type { Field, Fields } from '../fields';
+import type { SavedValue } from '../saved';
+import type { SavedField } from '../types';
 
 export const TONES = ['normal', 'muted', 'good', 'warning', 'bad'] as const;
 export const ALIGNS = ['start', 'center', 'end'] as const;
@@ -12,6 +14,8 @@ export type Gap = (typeof GAPS)[number];
 export type Block = Record<string, unknown>;
 export type BlockOrBlocks = Block | BlockOrBlocks[];
 
+export type FoundSaved = { key: string; type: SavedField['type']; value: SavedValue };
+
 export type Tools<Drawn> = {
   text: (name: string) => string;
   value: (name: string) => unknown;
@@ -22,6 +26,7 @@ export type Tools<Drawn> = {
   image: (name: string) => string | undefined;
   blocks: (name: string) => Drawn[];
   each: (name: string, item: unknown) => Drawn | null;
+  saved: (name: string) => FoundSaved | undefined;
   context: Context;
 };
 

@@ -6,8 +6,8 @@ import { isPath, parseTemplate, TemplateError, type Expression, type Operand } f
 
 const STEP_WORK = 20;
 
-function readSource(source: string, { options, data, now, item }: Context): unknown {
-  const sources: Record<string, unknown> = { options, data, now, item };
+function readSource(source: string, { options, data, now, item, saved }: Context): unknown {
+  const sources: Record<string, unknown> = { options, data, now, item, saved };
 
   return sources[source];
 }

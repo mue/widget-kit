@@ -6,12 +6,15 @@ export type Moment = {
   language: string;
   timeZone: string;
   hour12?: boolean;
+  seed: number;
 };
 
 export type Context = Moment & {
   options: Values;
   data: Values;
+  saved: Values;
   item?: unknown;
+  itemIsSaved?: boolean;
   spend: (amount: number) => boolean;
 };
 
@@ -46,20 +49,24 @@ export type Surroundings = {
   language?: string;
   timeZone?: string;
   hour12?: boolean;
+  seed?: number;
 };
 
 export function createContext(
-  { now, language = 'en-GB', timeZone, hour12 }: Surroundings,
+  { now, language = 'en-GB', timeZone, hour12, seed = 0 }: Surroundings,
   options: Values,
   data: Values,
+  saved: Values = {},
 ): Context {
   return {
     now: Number(now),
     language: knownLanguage(language),
     timeZone: knownTimeZone(timeZone),
     hour12,
+    seed: Math.abs(Math.floor(seed)) || 0,
     options,
     data,
+    saved,
     spend: createBudget(RECIPE_LIMITS.work),
   };
 }

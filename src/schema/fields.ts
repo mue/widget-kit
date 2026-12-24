@@ -52,6 +52,14 @@ function shapeOf(field: Field): Schema {
       return PLACE;
     case 'choices':
       return { type: 'array', minItems: 1, maxItems: RECIPE_LIMITS.choices, items: CHOICE };
+    case 'texts':
+      return {
+        type: 'array',
+        maxItems: RECIPE_LIMITS.optionItems,
+        items: { type: 'string', maxLength: RECIPE_LIMITS.optionText },
+      };
+    case 'saved':
+      return { type: 'string', maxLength: 30 };
     case 'block':
       return { $ref: '#/$defs/view' };
   }

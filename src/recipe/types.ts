@@ -8,7 +8,7 @@ export type Card = (typeof CARDS)[number];
 
 export type OptionPlace = { name: string; lat: number; lon: number };
 export type OptionChoice = string | { value: string; label: string };
-export type OptionValue = string | number | boolean | OptionPlace | null;
+export type OptionValue = string | number | boolean | string[] | OptionPlace | null;
 
 export type RecipeOption = {
   key: string;
@@ -24,11 +24,14 @@ export type RecipeOption = {
 
 export type RecipeSource = { url: string; every?: number };
 
+export type SavedField = { type: 'text' | 'number' | 'switch' | 'list'; reset?: 'day' };
+
 export type Recipe = {
   v: number;
   options?: RecipeOption[];
   data?: Record<string, RecipeSource>;
   images?: string[];
+  saved?: Record<string, SavedField>;
   view: BlockOrBlocks;
   card?: Card;
 };

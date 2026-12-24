@@ -6,7 +6,7 @@ import { PlainImage, PlainLink, type Parts } from './view/parts';
 import { join } from './view/styles';
 
 export { WidgetIcon } from './view/icons';
-export type { WidgetImageProps, WidgetLinkProps } from './view/parts';
+export type { SaveValue, WidgetImageProps, WidgetLinkProps } from './view/parts';
 
 type WidgetViewProps = Partial<Parts> & { view: Drawn; className?: string };
 
@@ -14,6 +14,7 @@ export function WidgetView({
   view,
   image = PlainImage,
   link = PlainLink,
+  onSave,
   className,
 }: WidgetViewProps) {
   return (
@@ -23,7 +24,7 @@ export function WidgetView({
         className,
       )}
     >
-      <DrawnBlock block={view} parts={{ image, link }} />
+      <DrawnBlock block={view} parts={{ image, link, onSave }} />
     </div>
   );
 }

@@ -12,7 +12,7 @@ const read = <T>(path: string) => JSON.parse(readFileSync(new URL(path, FOLDER),
 const names = (folder: string) =>
   readdirSync(new URL(folder, FOLDER)).map((file) => file.replace('.json', ''));
 
-type Response = { now: string; data: Record<string, unknown> };
+type Response = { now: string; data: Record<string, unknown>; saved?: unknown };
 
 const EXPECTED: Record<string, string[]> = {
   'crypto-price': ['Bitcoin', '£36,756.00', '-1.5%', 'Powered by CoinGecko'],
@@ -41,6 +41,10 @@ const EXPECTED: Record<string, string[]> = {
   'latest-earthquakes': ['4.5', '96 km S of Adak, Alaska', '1 hour ago'],
   'dog-photo': ['From Dog CEO'],
   'cat-fact': ['Cat fact'],
+  'daily-focus': ['Today', 'Finish the report', 'Clear'],
+  'daily-checklist': ['Stretch', 'Drink some water', 'Go outside'],
+  'habit-tracker': ['Read for ten minutes', 'Streak: 3', 'Wednesday', 'Wed'],
+  'water-counter': ['3 / 8', 'Drink a glass', 'Take one back'],
   'year-progress': ['This year', '9 days left', '98%'],
 };
 
@@ -51,7 +55,7 @@ describe('custom examples', () => {
 
   test.each(Object.keys(EXPECTED))('%s is right and shows what it should', (name) => {
     const { recipe, ...about } = read<CustomItem>(`custom/${name}.json`);
-    const { now, data } = read<Response>(`responses/${name}.json`);
+    const { now, data, saved } = read<Response>(`responses/${name}.json`);
     const surroundings = { now: Date.parse(now), language: 'en-GB', timeZone: 'Europe/London' };
 
     expect(checkWidgetItem({ ...about, recipe }).problems).toEqual([]);
@@ -59,7 +63,7 @@ describe('custom examples', () => {
       buildRequests(recipe, surroundings).map((request) => ['url' in request, request.name]),
     ).toEqual(Object.keys(data).map((source) => [true, source]));
 
-    const { view } = evaluateRecipe(recipe, { ...surroundings, data });
+    const { view } = evaluateRecipe(recipe, { ...surroundings, data, saved });
 
     expect(wordsIn(view)).toEqual(expect.arrayContaining(EXPECTED[name]!));
   });

@@ -2,13 +2,13 @@ import { toText } from '../convert';
 import { partsAt, readDate } from '../dates';
 import type { Formatter } from './define';
 
-const PARTS = ['date', 'year', 'month', 'day', 'hour'];
+const PARTS = ['date', 'year', 'month', 'day', 'hour', 'minute', 'second', 'time'];
 
 export const part: Formatter = {
   name: 'part',
   group: 'Dates and times',
   summary:
-    'Takes one part of a date in plain digits, for addresses. Choose date, year, month, day or hour.',
+    'Takes one part of a date in plain digits. Choose date, year, month, day, hour, minute, second or time. Addresses can only use the first four.',
   example: { template: '{now | part:month}', gives: '12' },
   args: [{ name: 'part', kind: 'text', required: true, values: PARTS }],
 
@@ -23,6 +23,7 @@ export const part: Formatter = {
     const known: Record<string, string> = {
       ...parts,
       date: `${parts.year}-${parts.month}-${parts.day}`,
+      time: `${parts.hour}:${parts.minute}`,
     };
 
     return PARTS.includes(toText(name)) ? known[toText(name)] : undefined;

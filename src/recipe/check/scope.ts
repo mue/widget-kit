@@ -7,5 +7,7 @@ export type Scope = {
   sites: string[];
   used: Set<string>;
   insideList: boolean;
+  itemIsSaved?: boolean;
+  saved: Record<string, string>;
   blocks: { left: number };
 };

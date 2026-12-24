@@ -52,6 +52,7 @@ function checkAbout(value: Values, report: Report) {
     sites: [],
     used: new Set(),
     insideList: false,
+    saved: {},
     blocks: { left: 0 },
   };
 

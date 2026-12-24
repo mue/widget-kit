@@ -6,11 +6,13 @@ import { count } from './count';
 import { countdown } from './countdown';
 import { currency } from './currency';
 import { date } from './date';
+import { days } from './days';
 import { fallback } from './default';
 import { divide } from './divide';
 import { end } from './end';
 import { first } from './first';
 import { get } from './get';
+import { has } from './has';
 import { choose } from './if';
 import { is } from './is';
 import { join } from './join';
@@ -22,11 +24,13 @@ import { part } from './part';
 import { percent } from './percent';
 import { pick } from './pick';
 import { plus } from './plus';
+import { random } from './random';
 import { relative } from './relative';
 import { round } from './round';
 import { shift } from './shift';
 import { skip } from './skip';
 import { steps } from './steps';
+import { streak } from './streak';
 import { through } from './through';
 import { time } from './time';
 import { times } from './times';
@@ -55,6 +59,8 @@ export const FORMATTERS: Formatter[] = [
   part,
   through,
   end,
+  days,
+  streak,
   title,
   upper,
   lower,
@@ -62,11 +68,13 @@ export const FORMATTERS: Formatter[] = [
   fallback,
   choose,
   is,
+  has,
   above,
   below,
   steps,
   first,
   last,
+  random,
   skip,
   count,
   join,

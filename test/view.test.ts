@@ -27,12 +27,22 @@ const stackOf = (...blocks: Drawn[]): Drawn => {
 describe('drawing a widget', () => {
   test.each(names)('%s shows every word it should', (name) => {
     const { recipe } = read<CustomItem>(`custom/${name}`);
-    const { now, data } = read<{ now: string; data: Record<string, unknown> }>(`responses/${name}`);
-    const { view } = evaluateRecipe(recipe, { now: Date.parse(now), language: 'en-GB', data });
+    const { now, ...answers } = read<{ now: string; data: Record<string, unknown> }>(
+      `responses/${name}`,
+    );
+    const { view } = evaluateRecipe(recipe, {
+      now: Date.parse(now),
+      language: 'en-GB',
+      ...answers,
+    });
     const html = draw(view!);
 
     for (const word of wordsIn(view)) {
-      expect(html).toContain(`<bdi>${escaped(word)}</bdi>`);
+      expect(html).toMatch(
+        new RegExp(
+          `(<bdi>|aria-label=")${escaped(word).replaceAll(/[$()*+.?[\\\]^{|}/]/g, '\\$&')}(</bdi>|")`,
+        ),
+      );
     }
   });
 

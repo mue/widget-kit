@@ -3,7 +3,7 @@ export type Step = { name: string; args: Operand[] };
 export type Expression = { source: Operand; steps: Step[]; text: string };
 export type Part = string | Expression;
 
-export const SOURCES = ['options', 'data', 'now', 'item'];
+export const SOURCES = ['options', 'data', 'now', 'item', 'saved'];
 
 export class TemplateError extends Error {}
 
@@ -162,3 +162,13 @@ export function parseTemplate(template: string): Part[] {
 export const expressionsIn = (parts: Part[]) => {
   return parts.filter((part): part is Expression => typeof part !== 'string');
 };
+
+export function usesSaved(parts: Part[], itemIsSaved = false) {
+  return expressionsIn(parts).some(({ source, steps }) => {
+    return [source, ...steps.flatMap(({ args }) => args)].some((operand) => {
+      const [name] = isPath(operand) ? operand.path : [];
+
+      return name === 'saved' || (name === 'item' && itemIsSaved);
+    });
+  });
+}

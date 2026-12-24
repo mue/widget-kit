@@ -1,13 +1,14 @@
 import type { Drawn } from '../recipe/blocks';
 import type { Gap } from '../recipe/blocks/define';
 import { ProgressBlock, SparkBlock } from './charts';
+import { ButtonBlock, CheckBlock, InputBlock } from './controls';
 import { WidgetIcon } from './icons';
 import { ImageBlock, LinkBlock, type Parts } from './parts';
 import { GAP, GAP_SIZE, join, LINE, ROW, STACK, TONE } from './styles';
 import { BadgeBlock, LabelBlock, TextBlock, ValueBlock } from './words';
 
 const ICON_SIZE = { small: 'size-4', normal: 'size-5', large: 'size-9' };
-const FILLS = ['progress', 'spark', 'divider', 'grid', 'list'];
+const FILLS = ['progress', 'spark', 'divider', 'grid', 'list', 'input'];
 const SHORT_WORDS = 14;
 const NARROWEST_COLUMN = 60;
 
@@ -26,7 +27,7 @@ function sizeInRow(block: Drawn) {
 
   const isShort = 'text' in block && block.text.length <= SHORT_WORDS;
 
-  return isShort || block.type === 'icon' || block.type === 'image'
+  return isShort || block.type === 'icon' || block.type === 'image' || block.type === 'button'
     ? 'max-w-full shrink-0'
     : 'min-w-0 max-w-max shrink grow basis-[min-content]';
 }
@@ -84,9 +85,16 @@ function Grid({ blocks, gap, columns, parts }: Extract<Drawn, { type: 'grid' }> 
   );
 }
 
-function List({ items, gap, parts }: Extract<Drawn, { type: 'list' }> & Shared) {
+function List({ items, gap, across, parts }: Extract<Drawn, { type: 'list' }> & Shared) {
   return (
-    <ul role="list" className={join('m-0 list-none p-0', cell, GAP[gap])}>
+    <ul
+      role="list"
+      className={join(
+        'm-0 min-w-0 list-none p-0',
+        across ? 'flex flex-wrap justify-between' : cell,
+        GAP[gap],
+      )}
+    >
       {items.map((block, index) => (
         <li key={index} className={cell}>
           <DrawnBlock block={block} parts={parts} />
@@ -121,6 +129,12 @@ export function DrawnBlock({ block, parts }: { block: Drawn } & Shared) {
       return <ProgressBlock {...block} />;
     case 'spark':
       return <SparkBlock {...block} />;
+    case 'input':
+      return <InputBlock key={block.save} {...block} onSave={parts.onSave} />;
+    case 'check':
+      return <CheckBlock {...block} onSave={parts.onSave} />;
+    case 'button':
+      return <ButtonBlock {...block} onSave={parts.onSave} />;
     case 'divider':
       return <hr className={join('m-0 h-px w-full border-0', LINE)} />;
     case 'stack':

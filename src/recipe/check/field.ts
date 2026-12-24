@@ -4,7 +4,7 @@ import type { Field, Fields } from '../fields';
 import { RECIPE_LIMITS } from '../limits';
 import { readPlaceOption } from '../options/place';
 import { expressionsIn } from '../template';
-import { checkFixedAddress } from './address';
+import { checkFixedAddress, checkPrivateAddress } from './address';
 import type { Scope } from './scope';
 import { didYouMean, listOf, quote } from './suggest';
 import { checkTemplate } from './template';
@@ -70,6 +70,43 @@ function checkChoices(value: unknown, path: string, scope: Scope) {
   });
 }
 
+function checkTexts(value: unknown, path: string, scope: Scope) {
+  if (!Array.isArray(value) || value.length > RECIPE_LIMITS.optionItems) {
+    scope.report.error(
+      path,
+      `This should be a list of up to ${RECIPE_LIMITS.optionItems} words, such as ["Read", "Walk"].`,
+    );
+    return;
+  }
+
+  value.forEach((text: unknown, index) => {
+    checkText(text, `${path}[${index}]`, scope, RECIPE_LIMITS.optionText);
+  });
+}
+
+function checkSavedField(value: unknown, path: string, scope: Scope, types: readonly string[]) {
+  if (!checkText(value, path, scope, 30)) {
+    return;
+  }
+
+  const key = value as string;
+  const names = Object.keys(scope.saved).filter((name) => types.includes(scope.saved[name]!));
+
+  scope.used.add(`saved.${key}`);
+
+  if (!Object.hasOwn(scope.saved, key)) {
+    scope.report.error(
+      path,
+      `${quote(key)} is not in this widget’s saved.${didYouMean(key, names) || ` Add "saved": { ${JSON.stringify(key)}: { "type": "${types[0]}" } }.`}`,
+    );
+  } else if (!names.includes(key)) {
+    scope.report.error(
+      path,
+      `This needs a saved ${types.join(' or ')}, but ${quote(key)} is not one.`,
+    );
+  }
+}
+
 function checkNumberField(
   value: unknown,
   path: string,
@@ -92,6 +129,11 @@ function checkAddress(value: unknown, path: string, scope: Scope) {
   }
 
   const parts = checkTemplate(value as string, path, scope);
+
+  if (parts && !checkPrivateAddress(parts, path, scope)) {
+    return;
+  }
+
   const isWhole = parts?.length === 1 && expressionsIn(parts).length === 1;
 
   if (parts && !isWhole) {
@@ -142,6 +184,12 @@ export function checkField(field: Field, value: unknown, path: string, scope: Sc
       break;
     case 'choices':
       checkChoices(value, path, scope);
+      break;
+    case 'texts':
+      checkTexts(value, path, scope);
+      break;
+    case 'saved':
+      checkSavedField(value, path, scope, field.types);
       break;
     case 'block':
       break;

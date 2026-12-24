@@ -10,11 +10,12 @@ A custom widget is a recipe: JSON with options, addresses to read and blocks to 
 - [Your first widget](docs/first-widget.md): Make a widget that shows a cat fact, in five minutes.
 - [Data](docs/data.md): Read information from a website.
 - [Options](docs/options.md): Let people change your widget.
+- [Saving](docs/saving.md): Let people type, tick and count things.
 - [Blocks](docs/blocks.md): The parts a widget is built from.
 - [Formatters](docs/formatters.md): Turn raw data into something people can read.
 - [Limits](docs/limits.md): What a recipe can't do, and why.
 - [Testing a widget](docs/testing.md): Check a widget before you share it.
-- [Examples](examples): 15 custom and 5 ready-made widgets.
+- [Examples](examples): 19 custom and 5 ready-made widgets.
 - [Recipe schema](schema/recipe.json) and [marketplace widget schema](schema/widget.json): For editors and checks.
 
 ## Using the package

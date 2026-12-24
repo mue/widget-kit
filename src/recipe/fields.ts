@@ -1,3 +1,5 @@
+type SavedType = 'text' | 'number' | 'switch' | 'list';
+
 export type FieldKind =
   | { kind: 'text'; max: number }
   | { kind: 'template' }
@@ -8,6 +10,8 @@ export type FieldKind =
   | { kind: 'day' }
   | { kind: 'place' }
   | { kind: 'choices' }
+  | { kind: 'texts' }
+  | { kind: 'saved'; types: readonly SavedType[] }
   | { kind: 'block' };
 
 export type Field = FieldKind & { summary: string; required?: boolean; fallback?: string | number };

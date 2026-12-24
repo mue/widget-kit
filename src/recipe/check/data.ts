@@ -1,7 +1,7 @@
 import { isObject } from '../../shared/values';
 import type { Fields } from '../fields';
 import { RECIPE_LIMITS } from '../limits';
-import { checkDataAddress, isImageSite } from './address';
+import { checkDataAddress, checkPrivateAddress, isImageSite } from './address';
 import { checkFields } from './field';
 import { isKey, KEY_RULE } from './options';
 import type { Scope } from './scope';
@@ -35,7 +35,7 @@ function checkSource(value: unknown, path: string, scope: Scope) {
   if (typeof value.url === 'string') {
     const parts = checkTemplate(value.url, `${path}.url`, scope);
 
-    if (parts) {
+    if (parts && checkPrivateAddress(parts, `${path}.url`, scope)) {
       checkDataAddress(parts, `${path}.url`, scope);
     }
   }

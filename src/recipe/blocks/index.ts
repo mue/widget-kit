@@ -1,9 +1,12 @@
 import type { BlockDefinition } from './define';
 import { badge, type DrawnBadge } from './badge';
+import { button, type DrawnButton } from './button';
+import { check, type DrawnCheck } from './check';
 import { divider, type DrawnDivider } from './divider';
 import { grid, type DrawnGrid } from './grid';
 import { icon, type DrawnIcon } from './icon';
 import { image, type DrawnImage } from './image';
+import { input, type DrawnInput } from './input';
 import { label, type DrawnLabel } from './label';
 import { link, type DrawnLink } from './link';
 import { list, type DrawnList } from './list';
@@ -25,6 +28,9 @@ export type Drawn =
   | DrawnProgress
   | DrawnSpark
   | DrawnDivider
+  | DrawnInput
+  | DrawnCheck
+  | DrawnButton
   | DrawnStack<Drawn>
   | DrawnRow<Drawn>
   | DrawnGrid<Drawn>
@@ -41,6 +47,9 @@ export const BLOCKS: BlockDefinition<unknown>[] = [
   progress,
   spark,
   divider,
+  input,
+  check,
+  button,
   stack,
   row,
   grid,

@@ -10,6 +10,7 @@ const STYLES: Record<string, Intl.DateTimeFormatOptions> = {
   full: { dateStyle: 'full' },
   day: { day: 'numeric', month: 'short' },
   weekday: { weekday: 'long' },
+  'weekday-short': { weekday: 'short' },
   month: { month: 'long' },
   year: { year: 'numeric' },
 };
@@ -18,7 +19,7 @@ export const date: Formatter = {
   name: 'date',
   group: 'Dates and times',
   summary:
-    'Writes a date. Choose short, medium, long, full, day, weekday, month or year. You can add a time zone.',
+    'Writes a date. Choose short, medium, long, full, day, weekday, weekday-short, month or year. You can add a time zone.',
   example: {
     template: '{data.launch | date:long}',
     data: { launch: '2027-03-01' },

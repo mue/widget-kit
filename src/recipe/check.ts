@@ -4,13 +4,15 @@ import { checkData, checkImages } from './check/data';
 import { checkOptions, isKey } from './check/options';
 import type { Scope } from './check/scope';
 import { didYouMean, listOf, quote } from './check/suggest';
+import { checkSaved, savedTypes } from './check/saved';
 import { checkView } from './check/view';
 import { RECIPE_LIMITS } from './limits';
 import { CARDS, RECIPE_VERSION, type Recipe } from './types';
+import { blocksIn } from './walk';
 
 export type CheckedRecipe = { recipe: Recipe | null; problems: Problem[] };
 
-const PARTS = ['$schema', 'v', 'options', 'data', 'images', 'view', 'card'];
+const PARTS = ['$schema', 'v', 'options', 'data', 'images', 'saved', 'view', 'card'];
 
 const optionKeys = (value: unknown) => {
   return Array.isArray(value)
@@ -50,7 +52,14 @@ function checkParts(value: Values, { report }: Scope) {
     });
 }
 
-function checkUnused({ options, sources, used, report }: Scope) {
+const hasPictures = ({ images, view }: Values) => {
+  return (
+    (Array.isArray(images) && images.length > 0) ||
+    blocksIn(view).some(({ name }) => name === 'image')
+  );
+};
+
+function checkUnused({ options, sources, saved, used, report }: Scope) {
   options
     .filter((key) => !used.has(`options.${key}`))
     .forEach((key) => report.warn('options', `Nothing uses the option ${quote(key)}.`));
@@ -58,6 +67,10 @@ function checkUnused({ options, sources, used, report }: Scope) {
   sources
     .filter((name) => !used.has(`data.${name}`))
     .forEach((name) => report.warn(`data.${name}`, 'Nothing uses this data.'));
+
+  Object.keys(saved)
+    .filter((name) => !used.has(`saved.${name}`))
+    .forEach((name) => report.warn(`saved.${name}`, 'Nothing uses this.'));
 }
 
 function sizeOf(value: unknown) {
@@ -88,6 +101,7 @@ export function checkRecipe(value: unknown): CheckedRecipe {
     sites: Array.isArray(value.images) ? value.images : [],
     used: new Set(),
     insideList: false,
+    saved: savedTypes(value.saved),
     blocks: { left: RECIPE_LIMITS.blocks },
   };
 
@@ -95,6 +109,7 @@ export function checkRecipe(value: unknown): CheckedRecipe {
   checkOptions(value.options, scope);
   checkData(value.data, scope);
   checkImages(value.images, scope);
+  checkSaved(value.saved, scope, hasPictures(value));
 
   if (value.view !== undefined) {
     checkView(value.view, 'view', scope);

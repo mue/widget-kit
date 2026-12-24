@@ -6,9 +6,16 @@ import type { Context } from './context';
 import { isTruthy, toNumber } from './convert';
 import { publicHostOf } from './hosts';
 import { RECIPE_LIMITS } from './limits';
-import { resolveText, resolveValue } from './resolve';
+import { parseSafely, resolveText, resolveValue } from './resolve';
+import type { SavedValue } from './saved';
+import { usesSaved } from './template';
+import type { SavedField } from './types';
 
-type Surface = { sites: string[]; spendBlock: () => boolean };
+type Surface = {
+  sites: string[];
+  saved: Record<string, SavedField>;
+  spendBlock: () => boolean;
+};
 
 const templateIn = (block: Block, name: string) => {
   const value = own(block, name);
@@ -25,6 +32,12 @@ function isShown(block: Block, context: Context) {
   );
 }
 
+const withoutSaved = (context: Context): Context => ({
+  ...context,
+  saved: {},
+  item: context.itemIsSaved ? undefined : context.item,
+});
+
 function createTools(
   block: Block,
   context: Context,
@@ -33,7 +46,7 @@ function createTools(
 ): Tools<Drawn> {
   const read = (name: string) => templateIn(block, name);
 
-  const address = (name: string) => resolveAddress(read(name), context);
+  const address = (name: string) => resolveAddress(read(name), withoutSaved(context));
 
   const drawInside = (name: string, inside: Context) => {
     return drawBlock(own(block, name), inside, surface, depth + 1);
@@ -56,7 +69,17 @@ function createTools(
 
       return found && surface.sites.includes(publicHostOf(found)!) ? found : undefined;
     },
-    each: (name, item) => drawInside(name, { ...context, item }),
+    each: (name, item) => {
+      const itemIsSaved = usesSaved(parseSafely(read('each')), context.itemIsSaved);
+
+      return drawInside(name, { ...context, item, itemIsSaved });
+    },
+    saved: (name) => {
+      const key = read(name);
+      const field = own(surface.saved, key) as SavedField | undefined;
+
+      return field && { key, type: field.type, value: own(context.saved, key) as SavedValue };
+    },
     blocks: (name) => {
       const inside = own(block, name);
 

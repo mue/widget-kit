@@ -15,3 +15,11 @@ export function usesClock(recipe: Recipe) {
     );
   });
 }
+
+export function usesSeconds(recipe: Recipe) {
+  return expressionsOf(recipe).some(({ steps }) => {
+    return steps.some(({ name, args: [arg] }) => {
+      return name === 'part' && arg !== undefined && !isPath(arg) && arg.literal === 'second';
+    });
+  });
+}

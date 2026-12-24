@@ -77,7 +77,7 @@ Divides by a number. Write it as `divide:amount`.
 
 ### date
 
-Writes a date. Choose short, medium, long, full, day, weekday, month or year. You can add a time zone. Write it as `date[:style][:time zone]`.
+Writes a date. Choose short, medium, long, full, day, weekday, weekday-short, month or year. You can add a time zone. Write it as `date[:style][:time zone]`.
 
 `{data.launch | date:long}` gives `1 March 2027` when the data is `{"launch":"2027-03-01"}`.
 
@@ -113,7 +113,7 @@ Moves a date by a number of days. Use a minus sign to go back. Write it as `shif
 
 ### part
 
-Takes one part of a date in plain digits, for addresses. Choose date, year, month, day or hour. Write it as `part:part`.
+Takes one part of a date in plain digits. Choose date, year, month, day, hour, minute, second or time. Addresses can only use the first four. Write it as `part:part`.
 
 `{now | part:month}` gives `12`.
 
@@ -128,6 +128,18 @@ Says how much of a day, week, month or year has gone, from 0 to 100. Write it as
 Gives the date a day, week, month or year ends, ready for countdown. Write it as `end:period`.
 
 `{now | end:year | countdown}` gives `9 days`.
+
+### days
+
+Gives a list of days that ends with this one, for lists such as the last week. Write it as `days:how many`.
+
+`{now | days:3 | join:', '}` gives `2026-12-21, 2026-12-22, 2026-12-23`.
+
+### streak
+
+Counts how many days in a row are in a list, up to today. Today can still be missing.
+
+`{data.days | streak}` gives `3` when the data is `{"days":["2026-12-20","2026-12-21","2026-12-22"]}`.
 
 ## Words
 
@@ -175,6 +187,12 @@ Checks for one or more exact values. Use it in when, or before if. Write it as `
 
 `{data.sky | is:sun:cloud | if:Dry:Wet}` gives `Dry` when the data is `{"sky":"sun"}`.
 
+### has
+
+Checks whether something is in a list. Use it in when, or before if. Write it as `has:value`.
+
+`{data.open | has:Monday | if:Open:Closed}` gives `Open` when the data is `{"open":["Monday","Friday"]}`.
+
 ### above
 
 Checks if a number is more than another. Write it as `above:number`.
@@ -206,6 +224,12 @@ Takes the first thing in a list.
 Takes the last thing in a list.
 
 `{data.queue | last}` gives `Bo` when the data is `{"queue":["Ann","Bo"]}`.
+
+### random
+
+Takes one thing from a list, and another one each day. Choose hour, minute or visit to change it more often. Write it as `random[:how often]`.
+
+`{data.words | random:day}` gives `Hello` when the data is `{"words":["Hello"]}`.
 
 ### skip
 

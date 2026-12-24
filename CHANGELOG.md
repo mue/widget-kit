@@ -2,6 +2,15 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.8.0
+
+- Recipes can remember things. `saved` says what, the `input`, `check` and `button` blocks change it, and `{saved.name}` shows it. It is never shared or sent to a site. `readSaved` and `saveValue` in `/recipe` read and change it, `evaluateRecipe` takes it as `saved`, and `WidgetView` calls `onSave`. Without `onSave` the controls can't be used.
+- `list` is a new type of option, for several things people write themselves. An option value can now be a list of text.
+- `random`, `days`, `streak` and `has` are new formatters. `part` also gives the minute, second and time, and `date` has `weekday-short`.
+- A list can go `across`.
+- `usesSeconds` in `/recipe` says that a recipe should be drawn every second.
+- A setup’s look can have a `surface`, the background of every widget, and `styles`, a small and safe part of CSS. `cleanStyles` in `/setup` gives the safe part and what it left out.
+
 ## 0.7.0
 
 - Sketches know the `quoteInfo` widget, the author of a quote. The setups page explains how old and new setups say where the author goes. Links and setups made before still mean the same.

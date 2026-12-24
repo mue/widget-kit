@@ -2,13 +2,17 @@ import type { ComponentType, ReactNode } from 'react';
 
 import type { DrawnImage } from '../recipe/blocks/image';
 import type { DrawnLink } from '../recipe/blocks/link';
+import type { SavedValue } from '../recipe/saved';
 import { join, MUTED, TINT } from './styles';
 import { Words } from './words';
 
 export type WidgetImageProps = { src: string; alt: string; className: string };
 export type WidgetLinkProps = { href: string; className: string; children: ReactNode };
 
+export type SaveValue = (key: string, value: SavedValue) => void;
+
 export type Parts = {
+  onSave?: SaveValue;
   image: ComponentType<WidgetImageProps>;
   link: ComponentType<WidgetLinkProps>;
 };

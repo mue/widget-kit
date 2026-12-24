@@ -1,6 +1,7 @@
 import { BLOCKS } from '../recipe/blocks';
 import { SOURCE_FIELDS } from '../recipe/check/data';
 import { COMMON_OPTION_FIELDS } from '../recipe/check/options';
+import { SAVED_FIELDS } from '../recipe/check/saved';
 import { COMMON_FIELDS } from '../recipe/check/view';
 import { RECIPE_LIMITS } from '../recipe/limits';
 import { OPTION_TYPES } from '../recipe/options';
@@ -71,6 +72,13 @@ const RECIPE: Schema = {
       maxItems: RECIPE_LIMITS.imageSites,
       items: { type: 'string' },
       description: 'The sites pictures come from when their address is in the data.',
+    },
+    saved: {
+      type: 'object',
+      maxProperties: RECIPE_LIMITS.saved,
+      propertyNames: { pattern: NAME },
+      additionalProperties: { ...schemaOfFields(SAVED_FIELDS), additionalProperties: false },
+      description: 'What the widget remembers. It stays on the person’s own devices.',
     },
     view: { $ref: '#/$defs/view', description: 'What the widget shows.' },
     card: { enum: CARDS, default: 'glass', description: 'Glass, or plain words on the photo.' },

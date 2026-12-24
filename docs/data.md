@@ -34,12 +34,13 @@ If a name isn't there, you get nothing. The block is left out and nothing breaks
 
 ## Where values come from
 
-| Start      | What it is                                          |
-| ---------- | --------------------------------------------------- |
-| `data.`    | What the addresses gave.                            |
-| `options.` | What the person picked.                             |
-| `item`     | The current thing, inside a [list](blocks.md#list). |
-| `now`      | The date and time right now.                        |
+| Start      | What it is                                                       |
+| ---------- | ---------------------------------------------------------------- |
+| `data.`    | What the addresses gave.                                         |
+| `options.` | What the person picked.                                          |
+| `saved.`   | What the person typed or ticked. It can't be used in an address. |
+| `item`     | The current thing, inside a [list](blocks.md#list).              |
+| `now`      | The date and time right now.                                     |
 
 To show a real `{` or `}`, write it twice.
 

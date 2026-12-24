@@ -18,6 +18,8 @@ const KINDS: Record<Field['kind'], string> = {
   place: 'A place',
   choices: 'A list of choices',
   block: 'A block, or a list of blocks',
+  texts: 'A list of words',
+  saved: 'A name in `saved`',
 };
 
 function valueOf(field: Field) {

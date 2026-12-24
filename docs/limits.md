@@ -15,6 +15,8 @@ Anyone can make a widget, and people add them without reading the file. These li
 | One site's data can't be used in another's address | It could carry information from one to the other.                                  |
 | No cookies, logins or keys                         | The sites don't learn who is asking, beyond what any visit shows.                  |
 | Pictures only from sites in `images`               | A picture is a visit to its site too.                                              |
+| What people save can't be used in an address       | It would tell the site what they wrote.                                            |
+| A widget that saves things can't show pictures     | The choice of picture could give it away.                                          |
 | Places are rounded to about a kilometre            | Enough for weather, but not for a home.                                            |
 
 ## Staying fast
@@ -24,6 +26,9 @@ Anyone can make a widget, and people add them without reading the file. These li
 | Size of a recipe             | 32 KB           |
 | Options                      | 12              |
 | Choices in an option         | 50              |
+| Things in a list option      | 20              |
+| Things saved                 | 6               |
+| Length of a saved list       | 100             |
 | Addresses                    | 4               |
 | Picture sites                | 5               |
 | Blocks                       | 100             |

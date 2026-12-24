@@ -145,6 +145,52 @@ A thin line between two parts.
 | --------- | ----------------- | ------- | ------------ |
 | `divider` | `true` or `false` | Needed  | Always true. |
 
+## Input
+
+A box people type in. What they type is kept in saved. With a list, each thing is added to it.
+
+```json
+{ "input": "focus", "label": "What is your main focus today?" }
+```
+
+| Part    | Value             | Default | What it does                        |
+| ------- | ----------------- | ------- | ----------------------------------- |
+| `input` | A name in `saved` | Needed  | Where it is kept.                   |
+| `label` | Text or `{…}`     | Needed  | What to type. It shows while empty. |
+| `size`  | `normal`, `large` | normal  | How big it is.                      |
+
+## Check
+
+A box to tick. It is kept in a saved switch, or in a saved list that holds what is ticked.
+
+```json
+{ "check": "done", "text": "{saved.focus}" }
+```
+
+| Part     | Value             | Default | What it does                                    |
+| -------- | ----------------- | ------- | ----------------------------------------------- |
+| `check`  | A name in `saved` | Needed  | Where it is kept.                               |
+| `text`   | Text or `{…}`     | Needed  | The words next to it.                           |
+| `value`  | Text or `{…}`     |         | What to put in the list when it is ticked.      |
+| `hidden` | `true` or `false` |         | Only reads the words out, without showing them. |
+
+## Button
+
+Changes something in saved when it is pressed. Without to, add or remove, it clears it.
+
+```json
+{ "button": "Drink a glass", "save": "glasses", "add": 1 }
+```
+
+| Part     | Value                            | Default | What it does                                                  |
+| -------- | -------------------------------- | ------- | ------------------------------------------------------------- |
+| `button` | Text or `{…}`                    | Needed  | What the button says.                                         |
+| `save`   | A name in `saved`                | Needed  | What it changes.                                              |
+| `to`     | Text or `{…}`                    |         | The new value.                                                |
+| `add`    | A number, or `{…}`               |         | A number to add, or something to put in a list.               |
+| `remove` | Text or `{…}`                    |         | What to take out of a list.                                   |
+| `icon`   | One of the names below, or `{…}` |         | Shows an icon instead of the words, which are still read out. |
+
 ## Stack
 
 Puts blocks under each other. A plain list of blocks does the same.
@@ -195,13 +241,14 @@ Repeats a block for each thing in a list. Inside it, item is the current thing.
 { "list": { "text": "{item.name}" }, "each": "{data.lines}", "max": 5 }
 ```
 
-| Part    | Value                              | Default | What it does                        |
-| ------- | ---------------------------------- | ------- | ----------------------------------- |
-| `list`  | A block, or a list of blocks       | Needed  | The block to repeat.                |
-| `each`  | Text or `{…}`                      | Needed  | The list to go through.             |
-| `max`   | 1 to 50, or `{…}`                  | 10      | The most things to show.            |
-| `empty` | Text or `{…}`                      |         | What to say when the list is empty. |
-| `gap`   | `none`, `small`, `normal`, `large` | normal  | The space between the blocks.       |
+| Part     | Value                              | Default | What it does                        |
+| -------- | ---------------------------------- | ------- | ----------------------------------- |
+| `list`   | A block, or a list of blocks       | Needed  | The block to repeat.                |
+| `each`   | Text or `{…}`                      | Needed  | The list to go through.             |
+| `max`    | 1 to 50, or `{…}`                  | 10      | The most things to show.            |
+| `empty`  | Text or `{…}`                      |         | What to say when the list is empty. |
+| `gap`    | `none`, `small`, `normal`, `large` | normal  | The space between the blocks.       |
+| `across` | `true` or `false`                  |         | Puts the things next to each other. |
 
 ## Showing and hiding
 

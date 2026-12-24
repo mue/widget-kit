@@ -61,6 +61,19 @@ One thing from a list. Without a default, the first one is used.
 | `choices` | A list of choices | Needed  | The list. Each is a word, or a value with a label people see. |
 | `default` | Text              |         | The value picked at first.                                    |
 
+## List
+
+Several things people write themselves, one on each line. Use it with a list block.
+
+```json
+{ "key": "habits", "type": "list", "label": "Habits", "default": ["Read", "Walk"] }
+```
+
+| Part          | Value           | Default | What it does                         |
+| ------------- | --------------- | ------- | ------------------------------------ |
+| `default`     | A list of words |         | What it starts with.                 |
+| `placeholder` | Text            |         | Faint words shown while it is empty. |
+
 ## Switch
 
 On or off.

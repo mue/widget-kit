@@ -1,6 +1,6 @@
 import { fixedHostOf, isPlainAddress } from '../address';
 import { publicHostOf } from '../hosts';
-import { expressionsIn, isPath, type Expression, type Part } from '../template';
+import { expressionsIn, isPath, usesSaved, type Expression, type Part } from '../template';
 import type { Scope } from './scope';
 import { quote } from './suggest';
 
@@ -46,12 +46,14 @@ export function checkFixedAddress(parts: Part[], path: string, { report }: Scope
   }
 }
 
+const QUICK_PARTS = ['hour', 'minute', 'second', 'time'];
+
 const isSteady = ({ source, steps }: Expression) => {
   const last = steps.at(-1);
   const detail = last?.args[0];
-  const isHour = detail && !isPath(detail) && detail.literal === 'hour';
+  const isQuick = detail && !isPath(detail) && QUICK_PARTS.includes(String(detail.literal));
 
-  return !isPath(source) || source.path[0] !== 'now' || (last?.name === 'part' && !isHour);
+  return !isPath(source) || source.path[0] !== 'now' || (last?.name === 'part' && !isQuick);
 };
 
 export function checkDataAddress(parts: Part[], path: string, scope: Scope) {
@@ -86,6 +88,16 @@ export function checkImageAddress(parts: Part[], path: string, scope: Scope) {
       'This picture comes from the data, so add its site to images, such as "images": ["images.example.com"].',
     );
   }
+}
+
+export function checkPrivateAddress(parts: Part[], path: string, { report, itemIsSaved }: Scope) {
+  const isPrivate = usesSaved(parts, itemIsSaved);
+
+  if (isPrivate) {
+    report.error(path, 'An address can’t use what people saved, so that it never leaves Mue.');
+  }
+
+  return !isPrivate;
 }
 
 export const isImageSite = (site: string) => publicHostOf(`https://${site}/`) === site;

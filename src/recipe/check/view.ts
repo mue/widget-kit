@@ -4,6 +4,7 @@ import type { BlockDefinition } from '../blocks/define';
 import type { Fields } from '../fields';
 import { RECIPE_LIMITS } from '../limits';
 import { parseSafely } from '../resolve';
+import { usesSaved } from '../template';
 import { checkImageAddress } from './address';
 import { checkFields } from './field';
 import type { Scope } from './scope';
@@ -40,7 +41,11 @@ function checkInside(
   const insidePath = `${path}.${definition.name}`;
 
   if (definition.name === 'list') {
-    checkView(inside, insidePath, { ...scope, insideList: true }, depth + 1);
+    const each = own(value, 'each');
+    const parts = parseSafely(typeof each === 'string' ? each : '');
+    const itemIsSaved = usesSaved(parts, scope.itemIsSaved);
+
+    checkView(inside, insidePath, { ...scope, insideList: true, itemIsSaved }, depth + 1);
   } else {
     checkView(inside, insidePath, scope, depth + 1);
   }

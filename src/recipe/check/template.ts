@@ -43,7 +43,9 @@ function checkOperand(operand: Operand, path: string, scope: Scope) {
       ? checkKey('options', key, scope.options)
       : source === 'data'
         ? checkKey('data', key, scope.sources)
-        : null;
+        : source === 'saved'
+          ? checkKey('saved', key, Object.keys(scope.saved))
+          : null;
 
   if (problem) {
     scope.report.error(path, problem);
