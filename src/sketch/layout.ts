@@ -145,11 +145,25 @@ function withSeparateAuthors(widgets: SetupWidget[]) {
     : widgets;
 }
 
+/** What a look without widgets is shown on, because an empty page says little about it. */
+const SAMPLE: SetupWidget[] = [
+  { type: 'search', place: ['top-left', 24, 24] },
+  { type: 'settingsButton', place: ['top-right', 24, 24] },
+  { type: 'greeting', place: 'center' },
+  { type: 'time', place: 'center' },
+  { type: 'quote', place: 'center', settings: { authorDetails: false } },
+  { type: 'todo', place: ['bottom-right', 24, 24] },
+];
+
+const widgetsOf = ({ look, widgets = [] }: Setup) => {
+  return look && !widgets.length ? SAMPLE : widgets;
+};
+
 export const DEFAULT_SCREEN: Screen = { width: 1440, height: 900 };
 
 export function sketchSetup(setup: Setup, screen: Screen = DEFAULT_SCREEN): Sketch {
   const { look } = setup;
-  const widgets = withSeparateAuthors(setup.widgets ?? []);
+  const widgets = withSeparateAuthors(widgetsOf(setup));
   const { type, colour } = look?.background ?? {};
 
   const boxes = [

@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.10.0
+
+- `SetupSketch` draws the widgets in the colours of the look: its `surface`, `widgetColour` and `accent`.
+- A look without widgets is drawn with a few sample widgets, instead of an empty page.
+
 ## 0.9.0
 
 - A setup’s look can have an `accent`, such as `#5a4fcf`, and a `widgetColour`, the text colour of widgets without their own.

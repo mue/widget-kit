@@ -77,4 +77,23 @@ describe('sketching a setup', () => {
     expect(markup).toContain('background:#1f2937');
     expect(markup.match(/<rect/g)).toHaveLength(5);
   });
+
+  test('shows a look on sample widgets, in its own colours', () => {
+    const look = {
+      accent: '#5a4fcf',
+      widgetColour: '#20352a',
+      surface: { background: 'solid', colour: '#fdf6ec', radius: 4, border: 0 },
+    };
+
+    const markup = renderToStaticMarkup(
+      createElement(SetupSketch, { setup: { v: 1, look }, label: 'Theme' }),
+    );
+
+    expect(markup).toContain('--card:#fdf6ec');
+    expect(markup).toContain('--border:transparent');
+    expect(markup).toContain('color:#20352a');
+    expect(markup).toContain('fill="#5a4fcf"');
+    expect(markup).toContain('rx="4"');
+    expect(sketchSetup({ v: 1 }).boxes).toHaveLength(0);
+  });
 });
