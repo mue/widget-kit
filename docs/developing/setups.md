@@ -25,6 +25,26 @@ A setup is how a page looks and where its widgets are. Presets, share links and 
 
 A place is a column (`left`, `center`, `right`) or a corner or edge with two distances measured inwards. `controls` holds the place of things that are not widgets, such as the photo information. Without a place, a widget goes in the `center` column.
 
+## The look
+
+`look` holds the theme, the font, the background of the page and these:
+
+- `surface` is the background behind every widget: `background` (`glass`, `solid` or `none`), `colour`, `opacity`, `blur`, `radius`, `border`, `borderColour`, `shadow` and `padding`.
+- `background.texture` is `dots`, `grid`, `lines`, `grain` or `vignette`, with `textureAmount` from 0 to 100. `background.moving` makes a gradient drift.
+- `styles` is CSS for the widgets.
+
+```json
+{
+  "v": 1,
+  "look": {
+    "surface": { "background": "solid", "colour": "#fdf6ec", "radius": 32 },
+    "styles": "[data-widget-type=\"time\"] { color: #20352a; }"
+  }
+}
+```
+
+Only a small and safe part of CSS is kept. Every selector starts with `[data-widget-type="…"]`, so styles can't touch the page, the settings button, groups or embeds. Nothing can load an address, move a widget over another one or hide it. `cleanStyles(css)` gives the safe part as `styles` and what it left out as `dropped`. `readSetup` uses it, and so should anything that puts styles on a page.
+
 ## Describe the widgets
 
 The package doesn't know the extension's settings. Pass them in.
