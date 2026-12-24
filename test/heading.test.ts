@@ -18,3 +18,12 @@ it('keeps any other label, and a label on its own', () => {
   expect(withoutHeading(alone, 'Cat fact')).toBe(alone);
   expect(withoutHeading(null, 'Cat fact')).toBeNull();
 });
+
+it('looks inside a list that shows one thing', () => {
+  const view = draw([
+    { list: [{ label: 'Cat fact' }, { text: 'Cats purr.' }], each: '{now}', max: 1 },
+    { text: 'Source' },
+  ]);
+
+  expect(JSON.stringify(withoutHeading(view, 'Cat fact'))).not.toContain('Cat fact');
+});

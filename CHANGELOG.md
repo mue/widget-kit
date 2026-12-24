@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.5.1
+
+- `withoutHeading` also finds the heading inside a list that shows one thing.
+
 ## 0.5.0
 
 - `withoutHeading` in `/recipe` leaves out a first label that says the same as the card’s title.
