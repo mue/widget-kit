@@ -33,6 +33,9 @@ export type BackgroundLook = {
   filterAmount?: number;
   transition?: boolean;
   photoInformation?: boolean;
+  texture?: string;
+  textureAmount?: number;
+  moving?: boolean;
 };
 
 export type SurfaceLook = {

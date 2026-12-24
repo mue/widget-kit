@@ -9,6 +9,7 @@ This project follows [semantic versioning](https://semver.org). Before 1.0, a mi
 - `random`, `days`, `streak` and `has` are new formatters. `part` also gives the minute, second and time, and `date` has `weekday-short`.
 - A list can go `across`.
 - `usesSeconds` in `/recipe` says that a recipe should be drawn every second.
+- A setup’s background can have a `texture` and can be `moving`.
 - A setup’s look can have a `surface`, the background of every widget, and `styles`, a small and safe part of CSS. `cleanStyles` in `/setup` gives the safe part and what it left out.
 
 ## 0.7.0

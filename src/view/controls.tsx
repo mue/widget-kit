@@ -64,7 +64,7 @@ export function InputBlock({
           PLAIN,
           'box-border bg-transparent py-1 outline-hidden placeholder:text-inherit placeholder:opacity-75',
           size === 'large'
-            ? 'field-sizing-content w-auto min-w-[12ch] max-w-full text-center text-[26px]'
+            ? 'field-sizing-content w-auto min-w-[12ch] max-w-full text-center text-[20px]'
             : 'w-full min-w-0 text-(length:--text-body)',
         )}
       />

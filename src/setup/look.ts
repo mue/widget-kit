@@ -49,6 +49,9 @@ const LOOK_FIELDS: Record<string, Check> = {
   'background.filterAmount': between(0, 1000),
   'background.transition': flag,
   'background.photoInformation': flag,
+  'background.texture': oneOf('none', 'dots', 'grid', 'lines', 'grain', 'vignette'),
+  'background.textureAmount': between(0, 100),
+  'background.moving': flag,
 };
 
 function readStyles(look: Values, value: unknown, drop: Drop) {
