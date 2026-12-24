@@ -1,4 +1,5 @@
 export { createSetup, findContent, type SetupContent, type SetupInclude } from './setup/create';
+export { publicSiteOf } from './recipe/hosts';
 export { withDefaults } from './setup/defaults';
 export {
   checkDefinitions,

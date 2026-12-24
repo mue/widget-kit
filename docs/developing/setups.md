@@ -70,3 +70,7 @@ Only values that differ from the defaults are written. That means changing a def
 ## A page or a widget
 
 `kindOf(setup)` says how to use one. `page` replaces the look and layout. `widgets` has no look and no places, because someone shared a widget on its own, so add those to the page that is there. `nothing` has neither.
+
+## Addresses
+
+The package doesn't know which settings hold an address. Check each one from a link with `publicSiteOf(address)` before showing or opening it. It gives the site, or nothing for local, private and special addresses such as `http://127.0.0.1` or `chrome://settings`.

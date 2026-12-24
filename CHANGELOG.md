@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.6.0
+
+- `publicSiteOf` in `/setup` gives the site of a web address, or nothing when it is local or private.
+
 ## 0.5.1
 
 - `withoutHeading` also finds the heading inside a list that shows one thing.

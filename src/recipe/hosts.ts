@@ -38,3 +38,14 @@ export function publicHostOf(address: string) {
 
   return isPlain && isPublicHost(hostname) ? hostname : undefined;
 }
+
+export function publicSiteOf(address: string) {
+  if (!URL.canParse(address)) {
+    return undefined;
+  }
+
+  const { protocol, username, password, hostname } = new URL(address);
+  const isWeb = protocol === 'https:' || protocol === 'http:';
+
+  return isWeb && !username && !password && isPublicHost(hostname) ? hostname : undefined;
+}
