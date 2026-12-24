@@ -229,13 +229,22 @@ describe('reading a setup', () => {
   });
 
   test('keeps colours, and only plain ones', () => {
-    const look = { accent: '#5a4fcf', widgetColour: 'rgb(20, 20, 20)' };
+    const look = {
+      accent: '#5a4fcf',
+      widgetColour: 'rgb(20, 20, 20)',
+      theme: 'custom',
+      palette: { background: '#1a1b26', accent: '#7aa2f7' },
+    };
 
     expect(readSetup({ v: 1, look }).setup.look).toEqual(look);
 
-    const unsafe = { accent: 'rgb(1 2 3)', widgetColour: 'url(https://x.test)' };
+    const unsafe = {
+      accent: 'rgb(1 2 3)',
+      widgetColour: 'url(https://x.test)',
+      palette: { background: 'red' },
+    };
 
-    expect(readSetup({ v: 1, look: unsafe }).dropped).toHaveLength(2);
+    expect(readSetup({ v: 1, look: unsafe }).dropped).toHaveLength(3);
   });
 
   test('refuses recipes and says so', () => {

@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.11.0
+
+- A look’s `theme` can be `custom`, with a `palette` of its own colours for windows and cards.
+
 ## 0.10.0
 
 - `SetupSketch` draws the widgets in the colours of the look: its `surface`, `widgetColour` and `accent`.

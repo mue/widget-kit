@@ -18,9 +18,12 @@ const fade = (colour: string, percent: number) => {
 };
 
 /** The colours a look gives its widgets. What it leaves out stays as the page around it has it. */
-function coloursOf({ surface = {}, widgetColour }: Look): CSSProperties {
+function coloursOf({ theme, palette, surface = {}, widgetColour }: Look): CSSProperties {
   const { background, colour, opacity = 70, border, borderColour } = surface;
-  const card = background === 'none' ? 'transparent' : colour;
+  const card =
+    background === 'none'
+      ? 'transparent'
+      : colour || (theme === 'custom' ? palette?.background : '');
 
   return {
     ...(card && { '--card': background === 'glass' || !background ? fade(card, opacity) : card }),
@@ -74,6 +77,7 @@ export function SetupSketch({
   const { width, height, colour, boxes } = sketchSetup(setup, screen);
   const behind = background ?? colour;
   const { look = {} } = setup;
+  const accent = look.theme === 'custom' ? look.palette?.accent : look.accent;
 
   return (
     <svg
@@ -104,10 +108,10 @@ export function SetupSketch({
         />
       ))}
 
-      {look.accent &&
+      {accent &&
         boxes
           .filter(({ type }) => type === 'todo')
-          .map((box, index) => <Tick key={index} box={box} colour={look.accent!} />)}
+          .map((box, index) => <Tick key={index} box={box} colour={accent} />)}
     </svg>
   );
 }

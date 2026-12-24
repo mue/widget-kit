@@ -50,8 +50,11 @@ export type SurfaceLook = {
   padding: number;
 };
 
+export type Palette = { background: string; text: string; accent: string };
+
 export type Look = {
   theme?: string;
+  palette?: Partial<Palette>;
   accent?: string;
   widgetStyle?: string;
   textShadow?: string;

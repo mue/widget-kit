@@ -23,9 +23,14 @@ const colour: Check = (value) => typeof value === 'string' && isColour(value);
 
 const plainColour = matches(/^(#[\da-f]{3,8}|rgba?\([\d\s.,%/]+\))?$/i);
 
+const hexOrNothing = matches(/^(#[\da-f]{6})?$/i);
+
 const LOOK_FIELDS: Record<string, Check> = {
-  theme: oneOf('auto', 'light', 'dark'),
-  accent: matches(/^(#[\da-f]{6})?$/i),
+  theme: oneOf('auto', 'light', 'dark', 'custom'),
+  accent: hexOrNothing,
+  'palette.background': hexOrNothing,
+  'palette.text': hexOrNothing,
+  'palette.accent': hexOrNothing,
   widgetStyle: oneOf('new', 'legacy'),
   textShadow: oneOf('new', 'old', 'none'),
   animations: flag,
