@@ -1,13 +1,21 @@
-# Mue Widget Kit
+<h1 align="center">Mue Widget Kit</h1>
 
-The formats behind Mue's setups, share links and custom widgets, used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and [marketplace](https://github.com/mue/marketplace).
+<p align="center">The formats behind setups, share links and custom widgets, shared by every Mue product.</p>
+
+<p align="center">
+  <a href="https://muetab.com/docs/widgets/introduction">Making widgets</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://discord.gg/zv8C9F8">Discord</a>
+</p>
+
+Used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and [marketplace](https://github.com/mue/marketplace).
 
 **Want to make a widget?** Start with [making widgets](docs/introduction.md). You don't need to write code.
 
-## Using the package
+## Installing
 
 ```bash
-bun add github:mue/widget-kit#v0.2.0
+bun add github:mue/widget-kit#v0.12.0
 ```
 
 | Entry                         | What it does                                                                |
@@ -22,7 +30,7 @@ bun add github:mue/widget-kit#v0.2.0
 
 The package ships its source. In Next.js, add `transpilePackages: ['@mue/widget-kit']`. Only `sketch-view` needs React. Nothing touches the page, the network or Node when it is imported.
 
-## Developing
+## Development
 
 ```bash
 bun install
@@ -31,4 +39,14 @@ bun run build   # JSON Schema files and reference pages, after changing blocks, 
 bun run live    # every example against the real services
 ```
 
-To release, update `version` and `CHANGELOG.md`, merge, then push a matching `v*` tag. Each product updates by changing the tag it installs.
+## Releasing
+
+Update `version` and `CHANGELOG.md`, merge, then push a matching `v*` tag. Each product updates by changing the tag it installs.
+
+## Contributing
+
+Read the [contributing guidelines](https://github.com/mue/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/mue/.github/blob/main/CODE_OF_CONDUCT.md). For help, join us on [Discord](https://discord.gg/zv8C9F8).
+
+## License
+
+[BSD-3-Clause](LICENSE)
