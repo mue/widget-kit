@@ -112,6 +112,23 @@ describe('drawing a widget', () => {
     expect(html).toContain('role="img" aria-label="The week"');
   });
 
+  test('squares are one picture with a few paths, however many there are', () => {
+    const html = draw({
+      type: 'squares',
+      shades: Array.from({ length: 371 }, (_, index) => index % 5),
+      rows: 7,
+      skip: 3,
+      label: 'The year',
+      tone: 'good',
+    });
+
+    expect(html).toContain('role="img" aria-label="The year"');
+    expect(html.match(/<path/g)).toHaveLength(5);
+    expect(html.match(/M\d/g)).toHaveLength(371 + 296);
+    expect(html).toContain('viewBox="0 -1 538 70"');
+    expect(html).toContain('--squares-some:258 / 70');
+  });
+
   test('a flat chart is a line through the middle', () => {
     expect(lineThrough([5, 5, 5])).toBe('0.00,16.00 50.00,16.00 100.00,16.00');
     expect(lineThrough([0, 10])).toBe('0.00,30.00 100.00,2.00');

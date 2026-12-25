@@ -35,6 +35,7 @@ Anyone can make a widget, and people add them without reading the file. These li
 | Blocks inside blocks         | 8 deep          |
 | Things shown from a list     | 50              |
 | Blocks drawn in the end      | 400             |
+| Squares in a chart           | The last 371    |
 | Size of an answer            | 1 MB            |
 | Time to answer               | 10 seconds      |
 | How often to ask             | Every 5 minutes |

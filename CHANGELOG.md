@@ -2,6 +2,12 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.12.0
+
+- `squares` is a new block: a chart of small squares shaded by a number, one for each day, such as a year of contributions. It takes a list of numbers, or a list of days with the `ticked` ones. `start` lines up the weeks, and `alt` says what it shows. Versions of Mue from before show nothing in its place.
+- `WidgetView` draws it as one picture with its label. When there isn’t room for a year it shows the latest nine or six months.
+- There is an example for GitHub contributions.
+
 ## 0.11.0
 
 - A look’s `theme` can be `custom`, with a `palette` of its own colours for windows and cards.

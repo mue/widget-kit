@@ -13,6 +13,7 @@ import { list, type DrawnList } from './list';
 import { progress, type DrawnProgress } from './progress';
 import { row, type DrawnRow } from './row';
 import { spark, type DrawnSpark } from './spark';
+import { squares, type DrawnSquares } from './squares';
 import { stack, type DrawnStack } from './stack';
 import { text, type DrawnText } from './text';
 import { value, type DrawnValue } from './value';
@@ -27,6 +28,7 @@ export type Drawn =
   | DrawnLink
   | DrawnProgress
   | DrawnSpark
+  | DrawnSquares
   | DrawnDivider
   | DrawnInput
   | DrawnCheck
@@ -46,6 +48,7 @@ export const BLOCKS: BlockDefinition<unknown>[] = [
   link,
   progress,
   spark,
+  squares,
   divider,
   input,
   check,

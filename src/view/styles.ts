@@ -21,6 +21,7 @@ export const ACCENT: Record<Tone, string> = {
 };
 
 export const TINT = 'bg-[var(--widget-tint,color-mix(in_srgb,currentColor_12%,transparent))]';
+export const FAINT = 'fill-[var(--widget-tint,color-mix(in_srgb,currentColor_12%,transparent))]';
 export const LINE = 'bg-[var(--widget-line,color-mix(in_srgb,currentColor_18%,transparent))]';
 
 export const GAP: Record<Gap, string> = {

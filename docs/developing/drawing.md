@@ -34,15 +34,15 @@ In Next.js, add `@mue/widget-kit` to `transpilePackages`.
 
 Everything starts from the text colour around it, so the same widget works on a card, on frosted glass and as white words on a photo. Set any of these on a parent to change them.
 
-| Variable           | What it colours                    | Without it                  |
-| ------------------ | ---------------------------------- | --------------------------- |
-| `--widget-muted`   | Labels, small links and quiet text | The text colour, fainter    |
-| `--widget-accent`  | Charts and progress bars           | `--brand`                   |
-| `--widget-tint`    | Badges, bars and empty pictures    | The text colour, very faint |
-| `--widget-line`    | Dividers                           | The text colour, very faint |
-| `--widget-good`    | Good news                          | Green, mixed with the text  |
-| `--widget-warning` | Warnings                           | Amber, mixed with the text  |
-| `--widget-bad`     | Bad news                           | Red, mixed with the text    |
+| Variable           | What it colours                                | Without it                  |
+| ------------------ | ---------------------------------------------- | --------------------------- |
+| `--widget-muted`   | Labels, small links and quiet text             | The text colour, fainter    |
+| `--widget-accent`  | Charts and progress bars                       | `--brand`                   |
+| `--widget-tint`    | Badges, bars, empty squares and empty pictures | The text colour, very faint |
+| `--widget-line`    | Dividers                                       | The text colour, very faint |
+| `--widget-good`    | Good news                                      | Green, mixed with the text  |
+| `--widget-warning` | Warnings                                       | Amber, mixed with the text  |
+| `--widget-bad`     | Bad news                                       | Red, mixed with the text    |
 
 ## Pictures and links
 

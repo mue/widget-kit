@@ -4,11 +4,12 @@ import { ProgressBlock, SparkBlock } from './charts';
 import { ButtonBlock, CheckBlock, InputBlock } from './controls';
 import { WidgetIcon } from './icons';
 import { ImageBlock, LinkBlock, type Parts } from './parts';
+import { SquaresBlock } from './squares';
 import { GAP, GAP_SIZE, join, LINE, ROW, STACK, TONE } from './styles';
 import { BadgeBlock, LabelBlock, TextBlock, ValueBlock } from './words';
 
 const ICON_SIZE = { small: 'size-4', normal: 'size-5', large: 'size-9' };
-const FILLS = ['progress', 'spark', 'divider', 'grid', 'list', 'input'];
+const FILLS = ['progress', 'spark', 'squares', 'divider', 'grid', 'list', 'input'];
 const SHORT_WORDS = 14;
 const NARROWEST_COLUMN = 60;
 
@@ -129,6 +130,8 @@ export function DrawnBlock({ block, parts }: { block: Drawn } & Shared) {
       return <ProgressBlock {...block} />;
     case 'spark':
       return <SparkBlock {...block} />;
+    case 'squares':
+      return <SquaresBlock {...block} />;
     case 'input':
       return <InputBlock key={block.save} {...block} onSave={parts.onSave} />;
     case 'check':

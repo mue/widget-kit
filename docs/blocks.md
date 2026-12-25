@@ -133,6 +133,29 @@ A small line chart. It takes a list of numbers.
 | `label` | Text or `{…}`                                         | Needed  | What the chart shows, for people who can’t see it. |
 | `tone`  | `normal`, `muted`, `good`, `warning`, `bad`, or `{…}` | normal  | The colour of the words.                           |
 
+## Squares
+
+A chart of small squares, one for each day. The bigger the number, the stronger the colour. It fills each column from the top, and shows the latest days when there isn’t room for all of them.
+
+```json
+{
+  "squares": "{data.year.days | pick:visits}",
+  "start": "{data.year.days.0.date}",
+  "alt": "Visits in the last year"
+}
+```
+
+| Part      | Value                                                 | Default | What it does                                                                                                   |
+| --------- | ----------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
+| `squares` | Text or `{…}`                                         | Needed  | The list of numbers, oldest first. The last 371 are used. With ticked, a list of days.                         |
+| `alt`     | Text or `{…}`                                         | Needed  | What the chart shows, for people who can’t see it.                                                             |
+| `max`     | A number, or `{…}`                                    |         | The number that gets the strongest colour. Without it, the biggest one in the list.                            |
+| `ticked`  | Text or `{…}`                                         |         | The days to colour in, such as a saved list. Use it when squares is a list of days.                            |
+| `start`   | Text or `{…}`                                         |         | The day of the first thing in the list, so that each row is a day of the week. A list of days doesn’t need it. |
+| `week`    | `monday`, `sunday`                                    | monday  | The day in the top row.                                                                                        |
+| `rows`    | 1 to 10                                               | 7       | How many squares are in a column. Only 7 can be days of the week.                                              |
+| `tone`    | `normal`, `muted`, `good`, `warning`, `bad`, or `{…}` | normal  | The colour of the squares.                                                                                     |
+
 ## Divider
 
 A thin line between two parts.

@@ -1,4 +1,5 @@
 import {
+  BLOCKS,
   checkRecipe,
   evaluateRecipe,
   readOptions,
@@ -145,6 +146,98 @@ describe('drawing a recipe', () => {
     expect(performance.now() - started).toBeLessThan(3000);
   });
 
+  describe('squares', () => {
+    const chart = (parts: object, data = {}) => {
+      return draw({ squares: '{data.days}', alt: 'Days', ...parts }, data);
+    };
+
+    test('are shaded by how close they are to the biggest number', () => {
+      expect(chart({}, { days: [0, 1, 2, 5, 8, 6] })).toEqual({
+        type: 'squares',
+        shades: [0, 1, 1, 3, 4, 3],
+        rows: 7,
+        skip: 0,
+        label: 'Days',
+        tone: 'normal',
+      });
+    });
+
+    test('are shaded up to max when there is one', () => {
+      expect(chart({ max: 4 }, { days: [0, 1, 2, 3, 4, 9] })).toMatchObject({
+        shades: [0, 1, 2, 3, 4, 4],
+      });
+      expect(chart({ max: '{data.goal}' }, { days: [1, 2], goal: 8 })).toMatchObject({
+        shades: [1, 1],
+      });
+      expect(chart({ max: '{data.goal}' }, { days: [1, 2], goal: -8 })).toMatchObject({
+        shades: [2, 4],
+      });
+    });
+
+    test('keep a place for a day without a number', () => {
+      expect(chart({}, { days: [4, null, 'x', -3, Infinity, '4'] })).toMatchObject({
+        shades: [4, 0, 0, 0, 0, 4],
+      });
+    });
+
+    test('show nothing without any numbers', () => {
+      for (const days of [undefined, null, [], [null, {}], 'x', 5, { length: 9 }]) {
+        expect(chart({}, { days })).toBeNull();
+      }
+    });
+
+    test('line up the days of the week', () => {
+      const skip = (parts: object) => chart(parts, { days: [1] });
+
+      expect(skip({ start: '2026-12-21' })).toMatchObject({ skip: 0 });
+      expect(skip({ start: '2026-12-27' })).toMatchObject({ skip: 6 });
+      expect(skip({ start: '2026-12-27', week: 'sunday' })).toMatchObject({ skip: 0 });
+      expect(skip({ start: '1969-12-30' })).toMatchObject({ skip: 1 });
+      expect(skip({ start: '2026-12-23T12:00:00Z' })).toMatchObject({ skip: 2 });
+      expect(skip({ start: 'soon' })).toMatchObject({ skip: 0 });
+      expect(skip({ start: '2026-12-27', rows: 5 })).toMatchObject({ rows: 5, skip: 0 });
+    });
+
+    test('keep the newest of a long list, still lined up', () => {
+      const days = Array.from({ length: 5000 }, (_, index) => (index === 4999 ? 1 : 0));
+      const drawn = chart({ start: '2026-12-21' }, { days });
+
+      expect(drawn).toMatchObject({ skip: (5000 - 371) % 7 });
+      expect(drawn).toHaveProperty('shades.length', 371);
+      expect(drawn).toHaveProperty('shades.370', 4);
+    });
+
+    test('colour in ticked days, and line them up without a start', () => {
+      const ticked = { squares: '{now | days:4}', ticked: '{data.done}' };
+
+      expect(chart(ticked, { done: ['2026-12-21', '2026-12-23', '2020-01-01'] })).toMatchObject({
+        shades: [0, 4, 0, 4],
+        skip: 6,
+      });
+      expect(chart(ticked, { done: [] })).toMatchObject({ shades: [0, 0, 0, 0] });
+    });
+
+    test('leave nothing behind in a version that doesn’t know them', () => {
+      const names = BLOCKS.map(({ name }) => name).filter((name) => name !== 'squares');
+      const { fields = {} } = BLOCKS.find(({ name }) => name === 'squares')!;
+
+      expect(Object.keys(fields).filter((name) => names.includes(name))).toEqual([]);
+    });
+
+    test('count as one block', () => {
+      const days = Array.from({ length: 371 }, () => 1);
+      const view = [{ squares: '{data.days}', alt: 'Days' }, { text: 'After' }];
+
+      expect(draw(view, { days })).toMatchObject({ blocks: [{ type: 'squares' }, {}] });
+      expect(words(view, { days })).toEqual(['After']);
+    });
+
+    test('stay within their rows without being checked', () => {
+      expect(chart({ rows: 1e9 }, { days: [1] })).toMatchObject({ rows: 10 });
+      expect(chart({ rows: -5 }, { days: [1] })).toMatchObject({ rows: 1 });
+    });
+  });
+
   test('survives nonsense, checked or not', () => {
     const { next } = createRandom(7);
     const bits = [
@@ -156,6 +249,11 @@ describe('drawing a recipe', () => {
       'image',
       'row',
       'spark',
+      'squares',
+      'ticked',
+      'alt',
+      'start',
+      'rows',
       'max',
       'tone',
       'view',

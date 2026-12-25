@@ -7,6 +7,7 @@ export const RECIPE_LIMITS = {
   blocks: 100,
   depth: 8,
   listItems: 50,
+  squares: 371,
   template: 500,
   text: 1000,
   optionText: 100,

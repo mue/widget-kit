@@ -49,6 +49,26 @@ A `check` can keep what is ticked in a saved list. `value` is what goes in the l
 
 The `days` and `streak` formatters help with habits. The habit tracker in `examples` uses both.
 
+## Show the last few weeks
+
+`squares` can draw the days in a saved list. Give it the days to show, and the ticked ones in `ticked`.
+
+```json
+{
+  "v": 1,
+  "saved": { "days": { "type": "list" } },
+  "view": [
+    { "check": "days", "value": "{now | part:date}", "text": "Read today" },
+    {
+      "squares": "{now | days:49}",
+      "ticked": "{saved.days}",
+      "alt": "Days you read in the last seven weeks",
+      "tone": "good"
+    }
+  ]
+}
+```
+
 ## It stays private
 
 What people save is theirs. It is never included when they share their setup or the widget, and no site can learn it:

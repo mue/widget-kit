@@ -18,6 +18,7 @@ const EXPECTED: Record<string, string[]> = {
   'crypto-price': ['Bitcoin', '£36,756.00', '-1.5%', 'Powered by CoinGecko'],
   'exchange-rate': ['£1.00', '€1.20', '1 GBP = 1.1954 EUR'],
   'github-project': ['mue/mue', '777', 'Stars', '91', 'Forks', '25', 'Open issues'],
+  'github-contributions': ['octocat', '1,126 contributions in the last year'],
   'npm-downloads': ['react', 'Downloads in the last week'],
   'next-f1-race': [
     'Next race',
