@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.13.0
+
+- A setup’s background can have a `textureSize`, from 50 to 300, which makes its texture finer or coarser. Versions of Mue from before show the usual size.
+
 ## 0.12.0
 
 - `squares` is a new block: a chart of small squares shaded by a number, one for each day, such as a year of contributions. It takes a list of numbers, or a list of days with the `ticked` ones. `start` lines up the weeks, and `alt` says what it shows. Versions of Mue from before show nothing in its place.

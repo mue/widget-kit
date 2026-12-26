@@ -35,6 +35,7 @@ export type BackgroundLook = {
   photoInformation?: boolean;
   texture?: string;
   textureAmount?: number;
+  textureSize?: number;
   moving?: boolean;
 };
 

@@ -228,6 +228,20 @@ describe('reading a setup', () => {
     });
   });
 
+  test('keeps the size of a texture within its limits', () => {
+    const read = (textureSize: unknown) => {
+      const look = { background: { texture: 'grid', textureSize } };
+
+      return readSetup({ v: 1, look }).setup.look?.background;
+    };
+
+    expect(read(50)).toEqual({ texture: 'grid', textureSize: 50 });
+    expect(read(300)).toEqual({ texture: 'grid', textureSize: 300 });
+    expect(read(49)).toEqual({ texture: 'grid' });
+    expect(read(301)).toEqual({ texture: 'grid' });
+    expect(read('200')).toEqual({ texture: 'grid' });
+  });
+
   test('keeps colours, and only plain ones', () => {
     const look = {
       accent: '#5a4fcf',

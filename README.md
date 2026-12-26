@@ -17,7 +17,7 @@ A widget or setup made in one place has to work and look the same everywhere, so
 ## Installing
 
 ```bash
-bun add github:mue/widget-kit#v0.12.0
+bun add github:mue/widget-kit#v0.13.0
 ```
 
 | Entry                         | What it does                                                                |

@@ -58,6 +58,7 @@ const LOOK_FIELDS: Record<string, Check> = {
   'background.photoInformation': flag,
   'background.texture': oneOf('none', 'dots', 'grid', 'lines', 'grain', 'vignette'),
   'background.textureAmount': between(0, 100),
+  'background.textureSize': between(50, 300),
   'background.moving': flag,
 };
 
