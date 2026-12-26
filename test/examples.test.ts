@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 
-import { checkWidgetItem, type CustomItem } from '../src/item';
-import { buildRequests, evaluateRecipe } from '../src/recipe';
-import { encodeSetup } from '../src/link';
-import type { ReadyItem } from '../src/item';
+import { checkWidgetItem, type CustomItem } from '#kit/item';
+import { buildRequests, evaluateRecipe } from '#kit/recipe';
+import { encodeSetup } from '#kit/link';
+import type { ReadyItem } from '#kit/item';
 import { definitions } from './fixtures/definitions';
 import { wordsIn } from './fixtures/words';
 

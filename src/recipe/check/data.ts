@@ -1,6 +1,6 @@
-import { isObject } from '../../shared/values';
-import type { Fields } from '../fields';
-import { RECIPE_LIMITS } from '../limits';
+import { isObject } from '#kit/shared/values';
+import type { Fields } from '#kit/recipe/fields';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
 import { checkDataAddress, checkPrivateAddress, isImageSite } from './address';
 import { checkFields } from './field';
 import { isKey, KEY_RULE } from './options';

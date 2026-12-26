@@ -1,4 +1,4 @@
-import type { Setup } from '../../src/setup';
+import type { Setup } from '#kit/setup';
 
 type Golden = { name: string; code: string; setup: Setup };
 

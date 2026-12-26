@@ -1,6 +1,6 @@
-import { toNumber } from '../recipe/convert';
-import type { GroupMember } from '../setup/types';
-import { own } from '../shared/values';
+import { toNumber } from '#kit/recipe/template/convert';
+import type { GroupMember } from '#kit/setup/types';
+import { own } from '#kit/shared/values';
 
 export type SketchKind = 'text' | 'card' | 'button' | 'field';
 

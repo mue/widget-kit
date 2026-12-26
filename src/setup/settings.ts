@@ -1,5 +1,5 @@
-import { isSafeStyle, isScriptAddress } from '../shared/safe-text';
-import { getPath, isObject, sameValue, setPath, type Values } from '../shared/values';
+import { isSafeStyle, isScriptAddress } from '#kit/shared/safe-text';
+import { getPath, isObject, sameValue, setPath, type Values } from '#kit/shared/values';
 import { cleanLike } from './clean-value';
 import { isImplied, leavesOf, sharingOf, type WidgetDefinition } from './definitions';
 import type { DropReason } from './types';

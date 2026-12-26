@@ -1,6 +1,6 @@
-import { ITEM_ADDRESSES, ITEM_FIELDS, ITEM_LISTS, MOST_WORDS } from '../item/fields';
-import { SETUP_LIMITS } from '../setup/limits';
-import { ANCHORS, COLUMNS } from '../setup/types';
+import { ITEM_ADDRESSES, ITEM_FIELDS, ITEM_LISTS, MOST_WORDS } from '#kit/item/fields';
+import { SETUP_LIMITS } from '#kit/setup/limits';
+import { ANCHORS, COLUMNS } from '#kit/setup/types';
 import { schemaOfFields, type Schema } from './fields';
 import { JSON_SCHEMA, recipeParts } from './recipe';
 

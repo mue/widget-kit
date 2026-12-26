@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
-import type { DrawnBadge } from '../recipe/blocks/badge';
-import type { DrawnLabel } from '../recipe/blocks/label';
-import type { DrawnText } from '../recipe/blocks/text';
-import type { DrawnValue } from '../recipe/blocks/value';
+import type { DrawnBadge } from '#kit/recipe/blocks/words/badge';
+import type { DrawnLabel } from '#kit/recipe/blocks/words/label';
+import type { DrawnText } from '#kit/recipe/blocks/words/text';
+import type { DrawnValue } from '#kit/recipe/blocks/words/value';
 import { join, MUTED, TINT, TONE } from './styles';
 
 const WRAP = 'm-0 min-w-0 max-w-full [overflow-wrap:break-word]';

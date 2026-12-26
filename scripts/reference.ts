@@ -1,11 +1,11 @@
-import { BLOCKS } from '../src/recipe/blocks';
-import { COMMON_OPTION_FIELDS } from '../src/recipe/check/options';
-import { COMMON_FIELDS } from '../src/recipe/check/view';
-import type { Field, Fields } from '../src/recipe/fields';
-import { FORMATTERS } from '../src/recipe/formatters';
-import { GROUPS, type Formatter } from '../src/recipe/formatters/define';
-import { ICON_NAMES } from '../src/recipe/icons';
-import { OPTION_TYPES } from '../src/recipe/options';
+import { BLOCKS } from '#kit/recipe/blocks/index';
+import { COMMON_OPTION_FIELDS } from '#kit/recipe/check/options';
+import { COMMON_FIELDS } from '#kit/recipe/check/view';
+import type { Field, Fields } from '#kit/recipe/fields';
+import { FORMATTERS } from '#kit/recipe/formatters/index';
+import { GROUPS, type Formatter } from '#kit/recipe/formatters/define';
+import { ICON_NAMES } from '#kit/recipe/icons';
+import { OPTION_TYPES } from '#kit/recipe/options/index';
 
 const KINDS: Record<Field['kind'], string> = {
   text: 'Text',

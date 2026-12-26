@@ -1,7 +1,7 @@
-import { isObject, isSafeKey } from '../../shared/values';
-import type { Fields } from '../fields';
-import { RECIPE_LIMITS } from '../limits';
-import { SAVED_TYPES } from '../saved';
+import { isObject, isSafeKey } from '#kit/shared/values';
+import type { Fields } from '#kit/recipe/fields';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
+import { SAVED_TYPES } from '#kit/recipe/saved';
 import { checkFields } from './field';
 import { isKey, KEY_RULE } from './options';
 import type { Scope } from './scope';

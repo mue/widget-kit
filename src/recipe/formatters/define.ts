@@ -1,4 +1,4 @@
-import type { Context } from '../context';
+import type { Context } from '#kit/recipe/template/context';
 
 export type Argument = {
   name: string;

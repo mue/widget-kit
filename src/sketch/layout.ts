@@ -1,4 +1,4 @@
-import type { Anchor, Column, GroupMember, Place, Setup, SetupWidget } from '../setup/types';
+import type { Anchor, Column, GroupMember, Place, Setup, SetupWidget } from '#kit/setup/types';
 import { sizeOf, type SketchKind } from './sizes';
 
 export type Screen = { width: number; height: number };

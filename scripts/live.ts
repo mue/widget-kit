@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 
-import type { CustomItem } from '../src/item';
-import { buildRequests, evaluateRecipe, imageSitesOf, loadData } from '../src/recipe';
+import type { CustomItem } from '#kit/item';
+import { buildRequests, evaluateRecipe, imageSitesOf, loadData } from '#kit/recipe';
 import { wordsIn } from '../test/fixtures/words';
 
 const FOLDER = new URL('../examples/custom/', import.meta.url);

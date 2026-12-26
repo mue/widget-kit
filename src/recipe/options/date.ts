@@ -1,4 +1,4 @@
-import { readDate } from '../dates';
+import { readDate } from '#kit/recipe/dates/dates';
 import type { OptionType } from './define';
 
 export const date: OptionType = {

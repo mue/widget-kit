@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import type { DrawnSquares } from '../recipe/blocks/squares';
+import type { DrawnSquares } from '#kit/recipe/blocks/charts/squares';
 import { ACCENT, FAINT, join } from './styles';
 
 const SIZE = 8;

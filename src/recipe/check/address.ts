@@ -1,6 +1,12 @@
-import { fixedHostOf, isPlainAddress } from '../address';
-import { publicHostOf } from '../hosts';
-import { expressionsIn, isPath, usesSaved, type Expression, type Part } from '../template';
+import { fixedHostOf, isPlainAddress } from '#kit/recipe/addresses/address';
+import { publicHostOf } from '#kit/recipe/addresses/hosts';
+import {
+  expressionsIn,
+  isPath,
+  usesSaved,
+  type Expression,
+  type Part,
+} from '#kit/recipe/template/template';
 import type { Scope } from './scope';
 import { quote } from './suggest';
 

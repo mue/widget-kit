@@ -1,5 +1,5 @@
-import type { Definitions } from '../setup/definitions';
-import type { ReadSetup } from '../setup/read';
+import type { Definitions } from '#kit/setup/definitions';
+import type { ReadSetup } from '#kit/setup/read';
 import { decodeSetup } from './codec';
 import { ShareError } from './errors';
 import { LINK_LIMITS } from './versions';

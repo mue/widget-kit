@@ -1,5 +1,5 @@
-import type { Align, Gap, Tone } from '../recipe/blocks/define';
-import type { RowAlign } from '../recipe/blocks/row';
+import type { Align, Gap, Tone } from '#kit/recipe/blocks/define';
+import type { RowAlign } from '#kit/recipe/blocks/layout/row';
 
 export const join = (...classes: (string | false | undefined)[]) => {
   return classes.filter(Boolean).join(' ');

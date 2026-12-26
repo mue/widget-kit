@@ -1,7 +1,7 @@
-import { toNumber, toText } from '../convert';
-import { findFormatter, FORMATTERS } from '../formatters';
-import type { Formatter } from '../formatters/define';
-import { RECIPE_LIMITS } from '../limits';
+import { toNumber, toText } from '#kit/recipe/template/convert';
+import { findFormatter, FORMATTERS } from '#kit/recipe/formatters/index';
+import type { Formatter } from '#kit/recipe/formatters/define';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
 import {
   expressionsIn,
   isPath,
@@ -11,7 +11,7 @@ import {
   type Operand,
   type Part,
   type Step,
-} from '../template';
+} from '#kit/recipe/template/template';
 import type { Scope } from './scope';
 import { didYouMean, listOf, quote } from './suggest';
 

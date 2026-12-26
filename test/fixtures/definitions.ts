@@ -1,4 +1,4 @@
-import type { Definitions, WidgetDefinition } from '../../src/setup';
+import type { Definitions, WidgetDefinition } from '#kit/setup';
 
 const font = { family: '', weight: '', style: '' };
 

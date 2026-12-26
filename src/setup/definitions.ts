@@ -1,4 +1,4 @@
-import { entriesOf, isObject, type Values } from '../shared/values';
+import { entriesOf, isObject, type Values } from '#kit/shared/values';
 import type { PinnedPlace } from './types';
 
 export type Sharing = 'look' | 'content' | 'private';

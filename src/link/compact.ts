@@ -1,4 +1,4 @@
-import type { GroupMember, Setup, SetupWidget } from '../setup/types';
+import type { GroupMember, Setup, SetupWidget } from '#kit/setup/types';
 
 const compactMember = ({ type, width, height, settings }: GroupMember) => {
   return { type, width, height, settings };

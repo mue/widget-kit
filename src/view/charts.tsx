@@ -1,5 +1,5 @@
-import type { DrawnProgress } from '../recipe/blocks/progress';
-import type { DrawnSpark } from '../recipe/blocks/spark';
+import type { DrawnProgress } from '#kit/recipe/blocks/charts/progress';
+import type { DrawnSpark } from '#kit/recipe/blocks/charts/spark';
 import { ACCENT, join, TINT } from './styles';
 
 const WIDTH = 100;

@@ -1,5 +1,5 @@
-import { isColour } from '../shared/safe-text';
-import { getPath, isObject, sameValue, setPath, type Values } from '../shared/values';
+import { isColour } from '#kit/shared/safe-text';
+import { getPath, isObject, sameValue, setPath, type Values } from '#kit/shared/values';
 import { leavesOf } from './definitions';
 import { cleanStyles } from './styles';
 import type { Drop, Look } from './types';

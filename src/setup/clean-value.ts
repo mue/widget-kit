@@ -1,5 +1,5 @@
-import { isScriptAddress } from '../shared/safe-text';
-import { entriesOf, isObject, own, type Values } from '../shared/values';
+import { isScriptAddress } from '#kit/shared/safe-text';
+import { entriesOf, isObject, own, type Values } from '#kit/shared/values';
 import { SETUP_LIMITS } from './limits';
 
 export function cleanText(value: unknown, max = SETUP_LIMITS.text) {

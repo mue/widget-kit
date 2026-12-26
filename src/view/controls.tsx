@@ -1,9 +1,9 @@
 import { useState, type KeyboardEvent } from 'react';
 
-import type { DrawnButton } from '../recipe/blocks/button';
-import type { DrawnCheck } from '../recipe/blocks/check';
-import type { DrawnInput } from '../recipe/blocks/input';
-import { RECIPE_LIMITS } from '../recipe/limits';
+import type { DrawnButton } from '#kit/recipe/blocks/controls/button';
+import type { DrawnCheck } from '#kit/recipe/blocks/controls/check';
+import type { DrawnInput } from '#kit/recipe/blocks/controls/input';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
 import { WidgetIcon } from './icons';
 import type { Parts } from './parts';
 import { join, LINE, MUTED, TINT } from './styles';

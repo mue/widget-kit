@@ -1,4 +1,4 @@
-import { RECIPE_LIMITS } from '../limits';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
 import type { OptionType } from './define';
 
 export const text: OptionType = {

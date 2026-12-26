@@ -1,6 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 
-import { recipeSchema, widgetItemSchema } from '../src/schema';
+import { recipeSchema, widgetItemSchema } from '#kit/schema';
 
 const schemas = { recipe: recipeSchema(), widget: widgetItemSchema() };
 

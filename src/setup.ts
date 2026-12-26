@@ -1,5 +1,5 @@
 export { createSetup, findContent, type SetupContent, type SetupInclude } from './setup/create';
-export { publicSiteOf } from './recipe/hosts';
+export { publicSiteOf } from './recipe/addresses/hosts';
 export { withDefaults } from './setup/defaults';
 export {
   checkDefinitions,
@@ -12,6 +12,7 @@ export {
 export { kindOf, type SetupKind } from './setup/kind';
 export { SETUP_LIMITS } from './setup/limits';
 export { readItems, readSetup, type ReadItems, type ReadSetup } from './setup/read';
+export { describeDrop } from './setup/reasons';
 export { cleanStyles, STYLES_LIMITS, type CleanStyles } from './setup/styles';
 export {
   ANCHORS,

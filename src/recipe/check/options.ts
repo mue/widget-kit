@@ -1,9 +1,9 @@
-import { isObject } from '../../shared/values';
-import type { Fields } from '../fields';
-import { RECIPE_LIMITS } from '../limits';
-import { findOptionType, OPTION_TYPES } from '../options';
-import { choiceValue } from '../options/choice';
-import type { RecipeOption } from '../types';
+import { isObject } from '#kit/shared/values';
+import type { Fields } from '#kit/recipe/fields';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
+import { findOptionType, OPTION_TYPES } from '#kit/recipe/options/index';
+import { choiceValue } from '#kit/recipe/options/choice';
+import type { RecipeOption } from '#kit/recipe/types';
 import { checkFields } from './field';
 import type { Scope } from './scope';
 import { didYouMean, listOf, quote } from './suggest';

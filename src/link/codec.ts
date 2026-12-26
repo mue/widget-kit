@@ -1,6 +1,6 @@
-import type { Definitions } from '../setup/definitions';
-import { readSetup, type ReadSetup } from '../setup/read';
-import type { Setup } from '../setup/types';
+import type { Definitions } from '#kit/setup/definitions';
+import { readSetup, type ReadSetup } from '#kit/setup/read';
+import type { Setup } from '#kit/setup/types';
 import { fromBase64Url, toBase64Url } from './base64url';
 import { fromCompact, toCompact } from './compact';
 import { ShareError } from './errors';

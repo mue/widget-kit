@@ -1,4 +1,4 @@
-import { isObject, own, type Values } from '../shared/values';
+import { isObject, own, type Values } from '#kit/shared/values';
 import { cleanJson } from './clean-value';
 import { definitionOf, type Definitions } from './definitions';
 import { SETUP_LIMITS } from './limits';

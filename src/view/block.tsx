@@ -1,5 +1,5 @@
-import type { Drawn } from '../recipe/blocks';
-import type { Gap } from '../recipe/blocks/define';
+import type { Drawn } from '#kit/recipe/blocks/index';
+import type { Gap } from '#kit/recipe/blocks/define';
 import { ProgressBlock, SparkBlock } from './charts';
 import { ButtonBlock, CheckBlock, InputBlock } from './controls';
 import { WidgetIcon } from './icons';

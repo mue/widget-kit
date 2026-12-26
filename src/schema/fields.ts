@@ -1,5 +1,5 @@
-import type { Field, Fields } from '../recipe/fields';
-import { RECIPE_LIMITS } from '../recipe/limits';
+import type { Field, Fields } from '#kit/recipe/fields';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
 
 export type Schema = { [key: string]: unknown };
 

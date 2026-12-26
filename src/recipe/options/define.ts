@@ -1,6 +1,6 @@
-import type { Sharing } from '../../setup/definitions';
-import type { Fields } from '../fields';
-import type { OptionValue, RecipeOption } from '../types';
+import type { Sharing } from '#kit/setup/definitions';
+import type { Fields } from '#kit/recipe/fields';
+import type { OptionValue, RecipeOption } from '#kit/recipe/types';
 
 export type OptionType = {
   name: string;

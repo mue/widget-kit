@@ -1,4 +1,4 @@
-import type { Report } from '../../shared/problems';
+import type { Report } from '#kit/shared/problems';
 
 export type Scope = {
   report: Report;

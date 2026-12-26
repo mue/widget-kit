@@ -1,4 +1,4 @@
-import type { Setup } from '../../src/setup';
+import type { Setup } from '#kit/setup';
 
 export const typicalSetups: Record<string, Setup> = {
   minimal: { v: 1, name: 'Just the time', widgets: [{ type: 'time', place: 'center' }] },

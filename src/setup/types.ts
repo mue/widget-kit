@@ -1,4 +1,4 @@
-import type { Values } from '../shared/values';
+import type { Values } from '#kit/shared/values';
 
 export const SETUP_VERSION = 1;
 

@@ -1,5 +1,5 @@
-import type { Fields } from '../recipe/fields';
-import { ICON_NAMES } from '../recipe/icons';
+import type { Fields } from '#kit/recipe/fields';
+import { ICON_NAMES } from '#kit/recipe/icons';
 
 export const ITEM_TYPE = 'widget';
 

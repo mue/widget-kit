@@ -1,4 +1,4 @@
-import { own, sameValue, type Values } from '../shared/values';
+import { own, sameValue, type Values } from '#kit/shared/values';
 import { definitionOf, sharingOf, type Definitions } from './definitions';
 import { cleanLook } from './look';
 import { readPlace, readSize } from './place';

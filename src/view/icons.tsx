@@ -100,7 +100,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-import type { IconName } from '../recipe/icons';
+import type { IconName } from '#kit/recipe/icons';
 
 const ICONS: Record<IconName, LucideIcon> = {
   activity: Activity,

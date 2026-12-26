@@ -1,11 +1,11 @@
-import { BLOCKS } from '../recipe/blocks';
-import { SOURCE_FIELDS } from '../recipe/check/data';
-import { COMMON_OPTION_FIELDS } from '../recipe/check/options';
-import { SAVED_FIELDS } from '../recipe/check/saved';
-import { COMMON_FIELDS } from '../recipe/check/view';
-import { RECIPE_LIMITS } from '../recipe/limits';
-import { OPTION_TYPES } from '../recipe/options';
-import { CARDS, RECIPE_VERSION } from '../recipe/types';
+import { BLOCKS } from '#kit/recipe/blocks/index';
+import { SOURCE_FIELDS } from '#kit/recipe/check/data';
+import { COMMON_OPTION_FIELDS } from '#kit/recipe/check/options';
+import { SAVED_FIELDS } from '#kit/recipe/check/saved';
+import { COMMON_FIELDS } from '#kit/recipe/check/view';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
+import { OPTION_TYPES } from '#kit/recipe/options/index';
+import { CARDS, RECIPE_VERSION } from '#kit/recipe/types';
 import { schemaOfFields, type Schema } from './fields';
 
 export const JSON_SCHEMA = 'http://json-schema.org/draft-07/schema#';

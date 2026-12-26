@@ -1,22 +1,22 @@
 import type { BlockDefinition } from './define';
-import { badge, type DrawnBadge } from './badge';
-import { button, type DrawnButton } from './button';
-import { check, type DrawnCheck } from './check';
-import { divider, type DrawnDivider } from './divider';
-import { grid, type DrawnGrid } from './grid';
-import { icon, type DrawnIcon } from './icon';
-import { image, type DrawnImage } from './image';
-import { input, type DrawnInput } from './input';
-import { label, type DrawnLabel } from './label';
-import { link, type DrawnLink } from './link';
-import { list, type DrawnList } from './list';
-import { progress, type DrawnProgress } from './progress';
-import { row, type DrawnRow } from './row';
-import { spark, type DrawnSpark } from './spark';
-import { squares, type DrawnSquares } from './squares';
-import { stack, type DrawnStack } from './stack';
-import { text, type DrawnText } from './text';
-import { value, type DrawnValue } from './value';
+import { badge, type DrawnBadge } from './words/badge';
+import { button, type DrawnButton } from './controls/button';
+import { check, type DrawnCheck } from './controls/check';
+import { divider, type DrawnDivider } from './layout/divider';
+import { grid, type DrawnGrid } from './layout/grid';
+import { icon, type DrawnIcon } from './pictures/icon';
+import { image, type DrawnImage } from './pictures/image';
+import { input, type DrawnInput } from './controls/input';
+import { label, type DrawnLabel } from './words/label';
+import { link, type DrawnLink } from './words/link';
+import { list, type DrawnList } from './layout/list';
+import { progress, type DrawnProgress } from './charts/progress';
+import { row, type DrawnRow } from './layout/row';
+import { spark, type DrawnSpark } from './charts/spark';
+import { squares, type DrawnSquares } from './charts/squares';
+import { stack, type DrawnStack } from './layout/stack';
+import { text, type DrawnText } from './words/text';
+import { value, type DrawnValue } from './words/value';
 
 export type Drawn =
   | DrawnText

@@ -1,5 +1,5 @@
-import { isObject, own } from '../../shared/values';
-import type { OptionPlace } from '../types';
+import { isObject, own } from '#kit/shared/values';
+import type { OptionPlace } from '#kit/recipe/types';
 import type { OptionType } from './define';
 
 const roughly = (degrees: number) => Math.round(degrees * 100) / 100;

@@ -1,4 +1,4 @@
-import type { OptionChoice } from '../types';
+import type { OptionChoice } from '#kit/recipe/types';
 import type { OptionType } from './define';
 
 export const choiceValue = (choice: OptionChoice) => {

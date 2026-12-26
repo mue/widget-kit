@@ -1,7 +1,7 @@
-import type { Context } from '../context';
-import type { Field, Fields } from '../fields';
-import type { SavedValue } from '../saved';
-import type { SavedField } from '../types';
+import type { Context } from '#kit/recipe/template/context';
+import type { Field, Fields } from '#kit/recipe/fields';
+import type { SavedValue } from '#kit/recipe/saved';
+import type { SavedField } from '#kit/recipe/types';
 
 export const TONES = ['normal', 'muted', 'good', 'warning', 'bad'] as const;
 export const ALIGNS = ['start', 'center', 'end'] as const;

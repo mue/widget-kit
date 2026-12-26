@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
 
+## 0.14.0
+
+- `describeDrop` in `/setup` says in words why something was left out, so every product gives the same reasons.
+- The source is grouped by subject, and its files import each other through `#kit/…` in `package.json`. What the package exports is the same.
+
 ## 0.13.0
 
 - A setup’s background can have a `textureSize`, from 50 to 300, which makes its texture finer or coarser. Versions of Mue from before show the usual size.

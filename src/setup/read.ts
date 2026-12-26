@@ -1,4 +1,4 @@
-import { entriesOf, isObject, type Values } from '../shared/values';
+import { entriesOf, isObject, type Values } from '#kit/shared/values';
 import { cleanText } from './clean-value';
 import type { Definitions } from './definitions';
 import { SETUP_LIMITS } from './limits';

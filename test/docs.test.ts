@@ -1,9 +1,9 @@
 import { globSync, readFileSync } from 'node:fs';
 
-import { checkWidgetItem } from '../src/item';
-import { decodeSetup, encodeSetup } from '../src/link';
-import { checkRecipe } from '../src/recipe';
-import type { Setup } from '../src/setup';
+import { checkWidgetItem } from '#kit/item';
+import { decodeSetup, encodeSetup } from '#kit/link';
+import { checkRecipe } from '#kit/recipe';
+import type { Setup } from '#kit/setup';
 import { referencePages } from '../scripts/reference';
 
 const ROOT = new URL('../', import.meta.url);

@@ -1,6 +1,6 @@
-import type { IconName } from '../recipe/icons';
-import type { Recipe } from '../recipe/types';
-import type { SetupWidget } from '../setup/types';
+import type { IconName } from '#kit/recipe/icons';
+import type { Recipe } from '#kit/recipe/types';
+import type { SetupWidget } from '#kit/setup/types';
 
 type About = {
   name: string;

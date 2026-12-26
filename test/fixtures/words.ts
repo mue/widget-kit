@@ -1,4 +1,4 @@
-import type { Drawn } from '../../src/recipe';
+import type { Drawn } from '#kit/recipe';
 
 export function wordsIn(drawn: Drawn | null): string[] {
   if (!drawn) {

@@ -1,27 +1,14 @@
-import { checkRecipe } from '../recipe/check';
-import { checkFields } from '../recipe/check/field';
-import type { Scope } from '../recipe/check/scope';
-import { publicHostOf } from '../recipe/hosts';
-import type { Definitions } from '../setup/definitions';
-import { readItems } from '../setup/read';
-import type { DropReason } from '../setup/types';
-import { createReport, hasErrors, type Problem, type Report } from '../shared/problems';
-import { isObject, type Values } from '../shared/values';
+import { checkRecipe } from '#kit/recipe/check/recipe';
+import { checkFields } from '#kit/recipe/check/field';
+import type { Scope } from '#kit/recipe/check/scope';
+import { publicHostOf } from '#kit/recipe/addresses/hosts';
+import type { Definitions } from '#kit/setup/definitions';
+import { readItems } from '#kit/setup/read';
+import { describeDrop } from '#kit/setup/reasons';
+import { createReport, hasErrors, type Problem, type Report } from '#kit/shared/problems';
+import { isObject, type Values } from '#kit/shared/values';
 import { ITEM_ADDRESSES, ITEM_FIELDS, ITEM_LISTS, MOST_WORDS } from './fields';
 import type { WidgetItem } from './types';
-
-const REASONS: Record<DropReason, string> = {
-  'not-a-setup': 'This is not a list of widgets.',
-  'newer-version': 'This was made for a newer version of Mue.',
-  'unknown-field': 'Widgets don’t have this.',
-  'unknown-widget': 'There is no widget of this type.',
-  'unknown-setting': 'This widget doesn’t have this setting.',
-  'wrong-value': 'This value doesn’t fit here.',
-  private: 'This is personal, so it can’t be in the marketplace.',
-  unsafe: 'This address or style is not allowed.',
-  recipe: 'A ready-made widget can’t carry a recipe. Give the recipe its own item.',
-  'too-many': 'There are too many of these.',
-};
 
 const CONTENT = ['recipe', 'items'];
 
@@ -66,7 +53,7 @@ function checkAbout(value: Values, report: Report) {
 function checkItems(value: unknown, report: Report, definitions?: Definitions) {
   const { items, dropped } = readItems(value, definitions);
 
-  dropped.forEach(({ path, reason }) => report.error(path, REASONS[reason]));
+  dropped.forEach(({ path, reason }) => report.error(path, describeDrop(reason)));
 
   if (!items.length && !dropped.length) {
     report.error('items', 'This list is empty. Add at least one widget.');

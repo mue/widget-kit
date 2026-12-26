@@ -1,8 +1,8 @@
 import type { ComponentType, ReactNode } from 'react';
 
-import type { DrawnImage } from '../recipe/blocks/image';
-import type { DrawnLink } from '../recipe/blocks/link';
-import type { SavedValue } from '../recipe/saved';
+import type { DrawnImage } from '#kit/recipe/blocks/pictures/image';
+import type { DrawnLink } from '#kit/recipe/blocks/words/link';
+import type { SavedValue } from '#kit/recipe/saved';
 import { join, MUTED, TINT } from './styles';
 import { Words } from './words';
 

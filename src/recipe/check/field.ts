@@ -1,9 +1,9 @@
-import { isObject } from '../../shared/values';
-import { readDate } from '../dates';
-import type { Field, Fields } from '../fields';
-import { RECIPE_LIMITS } from '../limits';
-import { readPlaceOption } from '../options/place';
-import { expressionsIn } from '../template';
+import { isObject } from '#kit/shared/values';
+import { readDate } from '#kit/recipe/dates/dates';
+import type { Field, Fields } from '#kit/recipe/fields';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
+import { readPlaceOption } from '#kit/recipe/options/place';
+import { expressionsIn } from '#kit/recipe/template/template';
 import { checkFixedAddress, checkPrivateAddress } from './address';
 import type { Scope } from './scope';
 import { didYouMean, listOf, quote } from './suggest';

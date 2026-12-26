@@ -1,4 +1,4 @@
-import { entriesOf, isObject, own, type Values } from '../shared/values';
+import { entriesOf, isObject, own, type Values } from '#kit/shared/values';
 
 export function withDefaults<T extends Values>(defaults: T, values: Values = {}): T {
   const merged = entriesOf(defaults).map(([key, fallback]) => {

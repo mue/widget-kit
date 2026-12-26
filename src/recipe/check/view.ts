@@ -1,10 +1,10 @@
-import { isObject, own } from '../../shared/values';
-import { BLOCKS, blockIn } from '../blocks';
-import type { BlockDefinition } from '../blocks/define';
-import type { Fields } from '../fields';
-import { RECIPE_LIMITS } from '../limits';
-import { parseSafely } from '../resolve';
-import { usesSaved } from '../template';
+import { isObject, own } from '#kit/shared/values';
+import { BLOCKS, blockIn } from '#kit/recipe/blocks/index';
+import type { BlockDefinition } from '#kit/recipe/blocks/define';
+import type { Fields } from '#kit/recipe/fields';
+import { RECIPE_LIMITS } from '#kit/recipe/limits';
+import { parseSafely } from '#kit/recipe/template/resolve';
+import { usesSaved } from '#kit/recipe/template/template';
 import { checkImageAddress } from './address';
 import { checkFields } from './field';
 import type { Scope } from './scope';

@@ -29,6 +29,6 @@ const { card, view } = evaluateRecipe(recipe, {
 
 ## Add a block, formatter or option type
 
-Add one file in `src/recipe/blocks`, `formatters` or `options`, and list it in the `index.ts` beside it. The checks, the JSON Schema and the reference pages all come from it. Then run `bun run build`.
+Add one file in `src/recipe/blocks`, `formatters` or `options`, in the folder of its kind, and list it in `index.ts` there. The checks, the JSON Schema and the reference pages all come from it. Then run `bun run build`.
 
 A new block also needs drawing in the extension and on the website. Older versions show nothing in its place.
