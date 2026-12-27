@@ -1,18 +1,18 @@
-![Make widgets without code. Weather, clock, to-do, notes, countdown and pomodoro widgets](.github/banner.webp)
+![Mue Banner](.github/banner.webp)
 
 <h1 align="center">Mue Widget Kit</h1>
 
 <p align="center">The formats behind setups, share links and custom widgets, shared by every Mue product.</p>
 
 <p align="center">
-  <a href="https://muetab.com/docs/widgets/introduction">Making widgets</a> ·
+  <a href="https://muetab.com/docs/widgets/introduction">Documentation</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-A widget or setup made in one place has to work and look the same everywhere, so everything that reads, checks or draws one lives here. Used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and [marketplace](https://github.com/mue/marketplace).
+Used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and [marketplace](https://github.com/mue/marketplace).
 
-**Want to make a widget?** Start with [making widgets](docs/introduction.md). You don't need to write code.
+**Want to make a widget?** Start with [making widgets](docs/introduction.md). You don't need to write any code!
 
 ## Installing
 
@@ -30,17 +30,17 @@ bun add github:mue/widget-kit#v0.13.0
 | `@mue/widget-kit/sketch`      | [Turns a setup into boxes](docs/developing/sketches.md)                     |
 | `@mue/widget-kit/sketch-view` | Draws those boxes with React                                                |
 
-The package ships its source. In Next.js, add `transpilePackages: ['@mue/widget-kit']`. Only `sketch-view` needs React. Nothing touches the page, the network or Node when it is imported.
+In Next.js, add `transpilePackages: ['@mue/widget-kit']`. Only `sketch-view` needs React.
 
 ## Development
 
-You need [Bun](https://bun.sh).
+Requirements: [Bun](https://bun.sh)
 
 ```bash
 bun install
-bun run check   # formatting, lint, types and tests
-bun run build   # JSON Schema files and reference pages, after changing blocks, formatters or options
-bun run live    # every example against the real services
+bun run check   # runs formatting, lint, types and tests
+bun run build   # builds JSON Schema files and reference pages, after changing blocks, formatters or options
+bun run live    # view every example against the real services
 ```
 
 ## Releasing
@@ -55,4 +55,4 @@ Pull requests are welcome. Read the [contributing guidelines](https://github.com
 
 ## License
 
-[BSD-3-Clause](LICENSE) © The Mue Authors
+[BSD-3-Clause](LICENSE)

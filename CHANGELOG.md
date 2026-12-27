@@ -1,85 +1,88 @@
 # Changelog
 
-This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here. Share links made by any version keep working.
+This project follows [semantic versioning](https://semver.org). Some versions may contain breaking changes, so look carefully!
+
+Share links made by any version continue to work.
 
 ## 0.14.0
 
-- `describeDrop` in `/setup` says in words why something was left out, so every product gives the same reasons.
-- The source is grouped by subject, and its files import each other through `#kit/…` in `package.json`. What the package exports is the same.
+- `describeDrop` in `/setup` now says in words why something was left out, so every product gives the same reasons.
+- Source code is now organised by subject, with its files importing each other through `#kit/…` in `package.json`.
 
 ## 0.13.0
 
-- A setup’s background can have a `textureSize`, from 50 to 300, which makes its texture finer or coarser. Versions of Mue from before show the usual size.
+- A setup’s background can now have a `textureSize`, from 50 to 300, which makes its texture finer or coarser.
 
 ## 0.12.0
 
-- `squares` is a new block: a chart of small squares shaded by a number, one for each day, such as a year of contributions. It takes a list of numbers, or a list of days with the `ticked` ones. `start` lines up the weeks, and `alt` says what it shows. Versions of Mue from before show nothing in its place.
-- `WidgetView` draws it as one picture with its label. When there isn’t room for a year it shows the latest nine or six months.
-- There is an example for GitHub contributions.
+- Added the `squares` block: a chart of small squares shaded by a number, one for each day, such as a year of contributions. It takes a list of numbers, or a list of days with the `ticked` ones. `start` lines up the weeks, and `alt` says what it shows. Versions of Mue from before show nothing in its place.
+- `WidgetView` now draws it as one picture with its label. When there isn’t room for a year it shows the latest nine or six months.
+- Added example for GitHub contributions.
 
 ## 0.11.0
 
-- A look’s `theme` can be `custom`, with a `palette` of its own colours for windows and cards.
+- A look’s `theme` can now be `custom`, with a `palette` of its own colours for windows and cards.
 
 ## 0.10.0
 
-- `SetupSketch` draws the widgets in the colours of the look: its `surface`, `widgetColour` and `accent`.
-- A look without widgets is drawn with a few sample widgets, instead of an empty page.
+- Added `SetupSketch` which draws the widgets in the colours of the look (the `surface`, `widgetColour` and `accent`).
+- A look without widgets is now drawn with a few sample widgets, instead of an empty page.
 
 ## 0.9.0
 
-- A setup’s look can have an `accent`, such as `#5a4fcf`, and a `widgetColour`, the text colour of widgets without their own.
+- A setup’s look can now have an `accent`, such as `#5a4fcf`, and a `widgetColour`.
 
 ## 0.8.0
 
-- Recipes can remember things. `saved` says what, the `input`, `check` and `button` blocks change it, and `{saved.name}` shows it. It is never shared or sent to a site. `readSaved` and `saveValue` in `/recipe` read and change it, `evaluateRecipe` takes it as `saved`, and `WidgetView` calls `onSave`. Without `onSave` the controls can't be used.
+- Recipes can now remember things with ``saved``, ``readSaved`` and ``saveValue``. 
 - `list` is a new type of option, for several things people write themselves. An option value can now be a list of text.
 - `random`, `days`, `streak` and `has` are new formatters. `part` also gives the minute, second and time, and `date` has `weekday-short`.
-- A list can go `across`.
-- `usesSeconds` in `/recipe` says that a recipe should be drawn every second.
-- A setup’s background can have a `texture` and can be `moving`.
-- A setup’s look can have a `surface`, the background of every widget, and `styles`, a small and safe part of CSS. `cleanStyles` in `/setup` gives the safe part and what it left out.
+- A list can now go `across`.
+- Added the `usesSeconds` option in `/recipe` which says that a recipe should be drawn every second.
+- Setup backgrounds can have now a `texture` and can be `moving`.
+- Setup looks can now have a `surface`, the background of every widget, and `styles`, a small and safe part of CSS. `cleanStyles` in `/setup` gives the safe part and what it left out.
 
 ## 0.7.0
 
-- Sketches know the `quoteInfo` widget, the author of a quote. The setups page explains how old and new setups say where the author goes. Links and setups made before still mean the same.
+- Sketches now know the `quoteInfo` widget, the author of a quote. 
+- The setups page explains how old and new setups say where the author goes. Links and setups made before still mean the same.
 
 ## 0.6.0
 
-- `publicSiteOf` in `/setup` gives the site of a web address, or nothing when it is local or private.
+- `publicSiteOf` in `/setup` now gives the site of a web address.
 
 ## 0.5.1
 
-- `withoutHeading` also finds the heading inside a list that shows one thing.
+- `withoutHeading` now additionally finds the heading inside a list that shows one thing.
 
 ## 0.5.0
 
-- `withoutHeading` in `/recipe` leaves out a first label that says the same as the card’s title.
-- The testing page describes the screens in Mue: **Sideload**, the preview, and adding a changed file again.
+- Added `withoutHeading` to `/recipe`, which leaves out a first label that says the same as the card’s title.
+- The testing page now describes the screens in Mue: **Sideload**, the preview, and adding a changed file again.
 
 ## 0.4.0
 
-- `kindOf` in `/setup` tells a shared page from a shared widget.
+- Added `kindOf` to `/setup`, which tells a shared page from a shared widget.
 
 ## 0.3.0
 
-- `/view` draws a custom widget. `WidgetView` takes the `view` that `evaluateRecipe` gives and draws it in the colours around it, on a card or straight on a photo.
-- `WidgetIcon` in `/view` draws any icon a recipe can name.
-- `theme.css` lets Tailwind find the classes it uses.
+- Added `/view`, which draws a custom widget. `WidgetView` takes the `view` that `evaluateRecipe` gives and draws it in the colours around it, on a card or straight on a photo.
+- Added `WidgetIcon` to `/view`, which draws any icon a recipe can name.
+- `theme.css` now lets Tailwind find the classes it uses.
 
 `/view` needs `lucide-react`, which is optional for everything else.
 
 ## 0.2.0
 
-Renamed from `@mue/widgets` to `@mue/widget-kit`. Nothing else changed.
+Renamed from `@mue/widgets` to `@mue/widget-kit`.
 
 ## 0.1.0
 
-First release.
+Initial release, including:
 
-- Setups: one format for presets, share links and ready-made widgets, without personal data.
-- Share links: a whole setup in a short link.
-- Recipes: custom widgets without code, with 14 blocks, 36 formatters and 6 kinds of option.
+- Setups, which contain one format for presets, share links and ready-made widgets, without personal data.
+- Share links
+- Recipes, which are custom widgets without code. Starting with 14 blocks, 36 formatters and 6 kinds of options.
 - JSON Schema for recipes and marketplace widgets.
 - Sketches of a setup.
 - 15 custom and 5 ready-made widgets as examples.
