@@ -30,6 +30,8 @@ https://share.muetab.com/?see=<picture>#<setup>
 
 `pictureCode(setup)` makes that part from an allow list in `src/sketch/picture.ts`. It is an empty string when there is nothing to draw or it would be over 1,000 characters, and `shareUrl` then leaves it out. On a server, read it with `readPicture(code)`, which cleans it the same way again and throws a `ShareError`, because anyone can write a link.
 
+When the picture and the setup are the same code, as when nothing personal is in it, `shareUrl(code, code)` writes it once: `https://share.muetab.com/?<setup>`. The server sees it, so only do this when there is nothing private in the setup. Versions of Mue from before 0.15.1 of this package can’t read such a link when it is pasted, but opening it in a browser works.
+
 Links without `see`, and versions of Mue from before it, work as they always did. A link that lost its `#` part still opens as a layout.
 
 ## How a code is made

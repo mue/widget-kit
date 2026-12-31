@@ -10,10 +10,14 @@ export const SHARE_ADDRESS = `${SITE}#`;
 
 const GAPS = /[\s\u00ad\u200b-\u200f\u2060\ufeff]+/g;
 const WRAPPING = /^[^\w-]+|[^\w-]+$/g;
-const PICTURE = /[?&]see=([\w-]+)/;
+const QUERY = /\?(?:see=)?([\w-]+)(?![\w=-])/;
 const LONGEST_PASTE = LINK_LIMITS.code * 2;
 
 export const shareUrl = (code: string, picture = '') => {
+  if (picture === code) {
+    return `${SITE}?${code}`;
+  }
+
   return `${SITE}${picture && `?see=${picture}`}#${code}`;
 };
 
@@ -42,7 +46,7 @@ export function readShare(text: string, definitions?: Definitions): ReadSetup {
   }
 
   const found = findCodes(text).filter(Boolean);
-  const codes = found.length ? found : (PICTURE.exec(text)?.slice(1) ?? []);
+  const codes = found.length ? found : (QUERY.exec(text)?.slice(1) ?? []);
   let failure = new ShareError('empty');
 
   for (const code of codes) {

@@ -61,8 +61,8 @@ describe('the picture in a link', () => {
     const code = encodeSetup(setup);
     const link = shareUrl(code, pictureCode(setup));
 
-    expect(link).toMatch(/^https:\/\/share\.muetab\.com\/\?see=[\w-]+#[\w-]+$/);
-    expect(link.slice(link.lastIndexOf('#') + 1)).toBe(code);
+    expect(link).toMatch(/^https:\/\/share\.muetab\.com\/\?(see=[\w-]+#)?[\w-]+$/);
+    expect(link.endsWith(code)).toBe(true);
     expect(readShare(link)).toEqual(readShare(shareUrl(code)));
     expect(readShare(`Look: ${link} it’s great`).setup).toEqual(setup);
   });
@@ -86,5 +86,23 @@ describe('the picture in a link', () => {
     const [start = ''] = shareUrl(encodeSetup(full), pictureCode(full)).split('#');
 
     expect(readShare(start).setup.widgets).toHaveLength(4);
+  });
+});
+
+describe('a link that carries its code once', () => {
+  const code = encodeSetup({ v: 1, look: { theme: 'dark' } });
+  const link = shareUrl(code, code);
+
+  test('has no second copy', () => {
+    expect(link).toBe(`https://share.muetab.com/?${code}`);
+  });
+
+  test.each([
+    link,
+    `${link}&utm_source=chat`,
+    `https://muetab.com/share?${code}`,
+    `see this ${link}`,
+  ])('opens from %s', (pasted) => {
+    expect(readShare(pasted).setup.look).toEqual({ theme: 'dark' });
   });
 });

@@ -4,6 +4,10 @@ This project follows [semantic versioning](https://semver.org). Some versions ma
 
 Share links made by any version continue to work.
 
+## 0.15.1
+
+- A share link holds its code once when the whole setup can be seen by the server: `shareUrl(code, code)` gives `https://share.muetab.com/?code`, about half as long.
+
 ## 0.15.0
 
 - A setup’s look now keeps more of how a page looks: `themeWidgets`, `widgetSize`, `photoInfo` (the look of the photo information), and the background’s `movingSpeed`, `fit`, `photoMap` and `mapCrosshair`. Before, these were left out without a word.
