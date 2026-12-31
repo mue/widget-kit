@@ -27,8 +27,8 @@ bun add github:mue/widget-kit#v0.13.0
 | `@mue/widget-kit/recipe`      | [Checks, fetches and works out custom widgets](docs/developing/recipes.md)  |
 | `@mue/widget-kit/item`        | Checks a marketplace widget with `checkWidgetItem`                          |
 | `@mue/widget-kit/schema`      | JSON Schema for both, also as files in `@mue/widget-kit/schema/`            |
-| `@mue/widget-kit/sketch`      | [Turns a setup into boxes](docs/developing/sketches.md)                     |
-| `@mue/widget-kit/sketch-view` | Draws those boxes with React                                                |
+| `@mue/widget-kit/sketch`      | [Sizes and colours of the picture](docs/developing/sketches.md)             |
+| `@mue/widget-kit/sketch-view` | Draws a picture of a setup with React                                       |
 
 In Next.js, add `transpilePackages: ['@mue/widget-kit']`. Only `sketch-view` needs React.
 

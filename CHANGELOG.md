@@ -4,6 +4,13 @@ This project follows [semantic versioning](https://semver.org). Some versions ma
 
 Share links made by any version continue to work.
 
+## 0.15.0
+
+- A setup’s look now keeps more of how a page looks: `themeWidgets`, `widgetSize`, `photoInfo` (the look of the photo information), and the background’s `movingSpeed`, `fit`, `photoMap` and `mapCrosshair`. Before, these were left out without a word.
+- `SetupSketch` now draws real looking widgets with sample content, instead of plain boxes, and follows the theme, palette, accent, font, text colour, surface and settings of the setup. A surface without a background has no box. Shared widgets are drawn close up.
+- Added `drawSetup` to `/sketch-view`, which draws the same picture for image makers such as Satori, and `backdropOf`, `textureOf`, `screenFor`, `isCloseUp` and `pictureSetup` to `/sketch`.
+- A share link can now have a small part for its picture, so it can be shown in chats: `shareUrl(code, pictureCode(setup))`. It holds only the layout, look, kinds of widget and name. `readPicture` reads it. Older versions of Mue open these links too.
+
 ## 0.14.0
 
 - `describeDrop` in `/setup` now says in words why something was left out, so every product gives the same reasons.
@@ -34,7 +41,7 @@ Share links made by any version continue to work.
 
 ## 0.8.0
 
-- Recipes can now remember things with ``saved``, ``readSaved`` and ``saveValue``. 
+- Recipes can now remember things with `saved`, `readSaved` and `saveValue`.
 - `list` is a new type of option, for several things people write themselves. An option value can now be a list of text.
 - `random`, `days`, `streak` and `has` are new formatters. `part` also gives the minute, second and time, and `date` has `weekday-short`.
 - A list can now go `across`.
@@ -44,7 +51,7 @@ Share links made by any version continue to work.
 
 ## 0.7.0
 
-- Sketches now know the `quoteInfo` widget, the author of a quote. 
+- Sketches now know the `quoteInfo` widget, the author of a quote.
 - The setups page explains how old and new setups say where the author goes. Links and setups made before still mean the same.
 
 ## 0.6.0

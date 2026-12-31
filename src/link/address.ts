@@ -4,13 +4,18 @@ import { decodeSetup } from './codec';
 import { ShareError } from './errors';
 import { LINK_LIMITS } from './versions';
 
-export const SHARE_ADDRESS = 'https://share.muetab.com/#';
+const SITE = 'https://share.muetab.com/';
+
+export const SHARE_ADDRESS = `${SITE}#`;
 
 const GAPS = /[\s\u00ad\u200b-\u200f\u2060\ufeff]+/g;
 const WRAPPING = /^[^\w-]+|[^\w-]+$/g;
+const PICTURE = /[?&]see=([\w-]+)/;
 const LONGEST_PASTE = LINK_LIMITS.code * 2;
 
-export const shareUrl = (code: string) => `${SHARE_ADDRESS}${code}`;
+export const shareUrl = (code: string, picture = '') => {
+  return `${SITE}${picture && `?see=${picture}`}#${code}`;
+};
 
 function codeIn(fragment: string) {
   const route = fragment.replace(GAPS, '').replace(WRAPPING, '').split('?')[0]!;
@@ -36,7 +41,8 @@ export function readShare(text: string, definitions?: Definitions): ReadSetup {
     throw new ShareError('too-long');
   }
 
-  const codes = findCodes(text).filter(Boolean);
+  const found = findCodes(text).filter(Boolean);
+  const codes = found.length ? found : (PICTURE.exec(text)?.slice(1) ?? []);
   let failure = new ShareError('empty');
 
   for (const code of codes) {

@@ -23,5 +23,5 @@ A custom widget is a recipe: JSON with options, addresses to read and blocks to 
 - [Setups](docs/developing/setups.md): Looks and layout in one small format, without anything personal.
 - [Share links](docs/developing/links.md): A whole setup in a short link, with nothing stored.
 - [Showing recipes](docs/developing/recipes.md): Check, fetch and draw a custom widget.
-- [Sketches](docs/developing/sketches.md): A simple drawing of a setup.
+- [Sketches](docs/developing/sketches.md): A picture of a setup, with real looking widgets.
 - [Drawing widgets](docs/developing/drawing.md): Show a custom widget in Mue's own style.

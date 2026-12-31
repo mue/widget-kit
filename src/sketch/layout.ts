@@ -15,8 +15,8 @@ export type SketchBox = {
 export type Sketch = Screen & { colour?: string; boxes: SketchBox[] };
 
 const MARGIN = 16;
-const GAP = 16;
-const PADDING = 16;
+const GAP = 20;
+const PADDING = 20;
 
 type Drawn = { width: number; height: number; boxes: SketchBox[] };
 
@@ -58,6 +58,12 @@ function drawWidget(widget: SetupWidget): Drawn {
   return { ...size, boxes: [{ type: widget.type, x: 0, y: 0, ...size }] };
 }
 
+export const measure = (widget: SetupWidget): { width: number; height: number } => {
+  const { width, height } = drawWidget(widget);
+
+  return { width, height };
+};
+
 const isPinned = (place: Place | undefined) => Array.isArray(place);
 
 const start = (side: 'start' | 'middle' | 'end', offset: number, length: number, total: number) => {
@@ -70,7 +76,7 @@ const start = (side: 'start' | 'middle' | 'end', offset: number, length: number,
   return Math.max(0, Math.min(at, Math.max(0, total - length)));
 };
 
-const sidesOf = (anchor: Anchor) => {
+export const sidesOf = (anchor: Anchor) => {
   const horizontal = anchor.endsWith('left')
     ? 'start'
     : anchor.endsWith('right')
@@ -145,17 +151,18 @@ function withSeparateAuthors(widgets: SetupWidget[]) {
     : widgets;
 }
 
-/** What a look without widgets is shown on, because an empty page says little about it. */
 const SAMPLE: SetupWidget[] = [
-  { type: 'search', place: ['top-left', 24, 24] },
-  { type: 'settingsButton', place: ['top-right', 24, 24] },
+  { type: 'search', place: ['top-left', 16, 16] },
+  { type: 'settingsButton', place: ['top-right', 16, 16] },
   { type: 'greeting', place: 'center' },
   { type: 'time', place: 'center' },
-  { type: 'quote', place: 'center', settings: { authorDetails: false } },
-  { type: 'todo', place: ['bottom-right', 24, 24] },
+  { type: 'quote', place: 'center' },
+  { type: 'quicklinks', place: 'center', settings: { style: 'card' } },
+  { type: 'weather', place: ['bottom-left', 16, 16] },
+  { type: 'todo', place: ['bottom-right', 16, 16] },
 ];
 
-const widgetsOf = ({ look, widgets = [] }: Setup) => {
+export const widgetsOf = ({ look, widgets = [] }: Setup) => {
   return look && !widgets.length ? SAMPLE : widgets;
 };
 

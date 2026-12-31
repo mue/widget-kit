@@ -4,9 +4,9 @@ description: A whole setup in a short link, with nothing stored.
 ---
 
 ```ts
-import { encodeSetup, readShare, ShareError, shareUrl } from '@mue/widget-kit/link';
+import { encodeSetup, pictureCode, readShare, ShareError, shareUrl } from '@mue/widget-kit/link';
 
-const link = shareUrl(encodeSetup(setup));
+const link = shareUrl(encodeSetup(setup), pictureCode(setup));
 
 try {
   const { setup, dropped } = readShare(pasted, definitions);
@@ -17,7 +17,20 @@ try {
 }
 ```
 
-`readShare` takes a share link, a demo or extension link, or a bare code, with stray spaces. The code goes after the `#`, so it never reaches a server.
+`readShare` takes a share link, a demo or extension link, or a bare code, with stray spaces.
+
+## The two parts of a link
+
+```
+https://share.muetab.com/?see=<picture>#<setup>
+```
+
+- After the `#` is the whole setup. Browsers never send that part, so it never reaches a server.
+- `see` is optional and does reach muetab.com, which draws the picture shown when the link is posted in a chat. It holds only what the picture needs: the layout, the look, the kinds of widget and the name of the setup. Nothing people wrote or chose to include is in it, and neither is their CSS.
+
+`pictureCode(setup)` makes that part from an allow list in `src/sketch/picture.ts`. It is an empty string when there is nothing to draw or it would be over 1,000 characters, and `shareUrl` then leaves it out. On a server, read it with `readPicture(code)`, which cleans it the same way again and throws a `ShareError`, because anyone can write a link.
+
+Links without `see`, and versions of Mue from before it, work as they always did. A link that lost its `#` part still opens as a layout.
 
 ## How a code is made
 

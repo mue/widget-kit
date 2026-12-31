@@ -10,7 +10,7 @@ export const VERSIONS: Record<string, LinkVersion> = {
 
 export const CURRENT = '1';
 
-export const LINK_LIMITS = { code: 8 * 1024, unpacked: 64 * 1024 };
+export const LINK_LIMITS = { code: 8 * 1024, picture: 1000, unpacked: 64 * 1024 };
 
 const LEVELS = [4, 6, 9] as const;
 

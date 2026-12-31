@@ -37,6 +37,19 @@ export type BackgroundLook = {
   textureAmount?: number;
   textureSize?: number;
   moving?: boolean;
+  movingSpeed?: string;
+  fit?: string;
+  photoMap?: boolean;
+  mapCrosshair?: boolean;
+};
+
+export type PhotoInfoLook = {
+  zoom?: number;
+  layout?: string;
+  title?: boolean;
+  colour?: string;
+  font?: Partial<Font>;
+  surface?: Partial<SurfaceLook> & { custom?: boolean };
 };
 
 export type SurfaceLook = {
@@ -60,11 +73,14 @@ export type Look = {
   widgetStyle?: string;
   textShadow?: string;
   animations?: boolean;
+  themeWidgets?: boolean;
+  widgetSize?: number;
   widgetFont?: Partial<Font>;
   widgetColour?: string;
   surface?: Partial<SurfaceLook>;
   styles?: string;
   background?: BackgroundLook;
+  photoInfo?: PhotoInfoLook;
 };
 
 export type GroupMember = {

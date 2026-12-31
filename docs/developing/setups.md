@@ -33,6 +33,9 @@ A place is a column (`left`, `center`, `right`) or a corner or edge with two dis
 - `accent` is the colour of switches, buttons and ticks, such as `#5a4fcf`. `widgetColour` is the text colour of widgets without their own.
 - `surface` is the background behind every widget: `background` (`glass`, `solid` or `none`), `colour`, `opacity`, `blur`, `radius`, `border`, `borderColour`, `shadow` and `padding`.
 - `background.texture` is `dots`, `grid`, `lines`, `grain` or `vignette`, with `textureAmount` (its strength) from 0 to 100 and `textureSize` from 50 to 300. The size does nothing to `vignette`. `background.moving` makes a gradient drift.
+- `themeWidgets` is whether the theme colours the widgets too. `widgetSize` makes every widget bigger or smaller, from 50 to 200.
+- `background.movingSpeed` is `slow`, `medium` or `fast`, and `background.fit` is `fill` or `fit`. `background.photoMap` and `background.mapCrosshair` are about the map on a photo.
+- `photoInfo` is the look of the photo information: `zoom`, `layout` (`card`, `compact` or `text`), `title`, `colour`, `font` and `surface`, which needs `custom` to be `true`.
 - `styles` is CSS for the widgets.
 
 ```json
